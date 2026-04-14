@@ -1,0 +1,11 @@
+True / False / Not Given strategy:
+
+True means the statement agrees with the passage.
+False means the statement contradicts the passage.
+Not Given means the passage does not clearly provide that information.
+
+Important rules:
+- Do not use personal knowledge.
+- Do not assume information.
+- Check whether the key idea is explicitly stated, contradicted, or absent.
+- Be careful with paraphrasing.

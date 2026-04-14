@@ -1,0 +1,7 @@
+True / False / Not Given strategy:
+- True = statement agrees with the passage
+- False = statement contradicts the passage
+- Not Given = information is not stated clearly in the passage
+
+Do not use personal knowledge.
+Only use information that is explicitly stated or logically matched in the passage.
