@@ -1,21 +1,28 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 import PageTitle from "@/components/PageTitle";
 import SectionCard from "@/components/SectionCard";
 import { getHistory } from "@/services/history";
 
-export default function HistoryPage({
-  params,
-}: {
-  params: { userId: string };
-}) {
-  const userId = Number(params.userId);
+export default function HistoryPage() {
+  const params = useParams<{ userId: string }>();
+  const userId = Number(params?.userId ?? "");
   const [data, setData] = useState<any>(null);
 
   useEffect(() => {
+    if (!userId || Number.isNaN(userId)) return;
     getHistory(userId).then(setData).catch(console.error);
   }, [userId]);
+
+  if (!userId || Number.isNaN(userId)) {
+    return (
+      <SectionCard title="History">
+        <p>Invalid user ID.</p>
+      </SectionCard>
+    );
+  }
 
   return (
     <>

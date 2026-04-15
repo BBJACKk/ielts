@@ -1,21 +1,28 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 import PageTitle from "@/components/PageTitle";
 import SectionCard from "@/components/SectionCard";
 import { getLatestStudyPlan } from "@/services/studyPlan";
 
-export default function StudyPlanPage({
-  params,
-}: {
-  params: { userId: string };
-}) {
-  const userId = Number(params.userId);
+export default function StudyPlanPage() {
+  const params = useParams<{ userId: string }>();
+  const userId = Number(params?.userId ?? "");
   const [plan, setPlan] = useState<any>(null);
 
   useEffect(() => {
+    if (!userId || Number.isNaN(userId)) return;
     getLatestStudyPlan(userId).then(setPlan).catch(console.error);
   }, [userId]);
+
+  if (!userId || Number.isNaN(userId)) {
+    return (
+      <SectionCard title="Study Plan">
+        <p>Invalid user ID.</p>
+      </SectionCard>
+    );
+  }
 
   return (
     <>

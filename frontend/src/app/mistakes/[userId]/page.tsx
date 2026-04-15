@@ -1,21 +1,28 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 import PageTitle from "@/components/PageTitle";
 import SectionCard from "@/components/SectionCard";
 import { getMistakes } from "@/services/mistakes";
 
-export default function MistakesPage({
-  params,
-}: {
-  params: { userId: string };
-}) {
-  const userId = Number(params.userId);
+export default function MistakesPage() {
+  const params = useParams<{ userId: string }>();
+  const userId = Number(params?.userId ?? "");
   const [data, setData] = useState<any>(null);
 
   useEffect(() => {
+    if (!userId || Number.isNaN(userId)) return;
     getMistakes(userId).then(setData).catch(console.error);
   }, [userId]);
+
+  if (!userId || Number.isNaN(userId)) {
+    return (
+      <SectionCard title="Mistakes">
+        <p>Invalid user ID.</p>
+      </SectionCard>
+    );
+  }
 
   return (
     <>

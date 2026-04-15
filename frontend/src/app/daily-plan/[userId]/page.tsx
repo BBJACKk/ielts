@@ -1,20 +1,29 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 import PageTitle from "@/components/PageTitle";
 import SectionCard from "@/components/SectionCard";
 import { generateDailyPlan, getLatestDailyPlan } from "@/services/dailyPlan";
 
-export default function DailyPlanPage({
-  params,
-}: {
-  params: { userId: string };
-}) {
-  const userId = Number(params.userId);
-  const [plan, setPlan] = useState<any>(null);
+type DailyPlan = {
+  plan_date: string;
+  focus_module: string;
+  summary: string;
+  tasks: string;
+  review_tip: string;
+};
+
+export default function DailyPlanPage() {
+  const params = useParams<{ userId: string }>();
+  const userId = Number(params?.userId ?? "");
+
+  const [plan, setPlan] = useState<DailyPlan | null>(null);
   const [loading, setLoading] = useState(false);
 
   async function loadPlan() {
+    if (!userId || Number.isNaN(userId)) return;
+
     try {
       const data = await getLatestDailyPlan(userId);
       setPlan(data);
@@ -24,6 +33,8 @@ export default function DailyPlanPage({
   }
 
   async function handleGenerate() {
+    if (!userId || Number.isNaN(userId)) return;
+
     setLoading(true);
     try {
       const data = await generateDailyPlan({ user_id: userId });
@@ -36,6 +47,14 @@ export default function DailyPlanPage({
   useEffect(() => {
     loadPlan();
   }, [userId]);
+
+  if (!userId || Number.isNaN(userId)) {
+    return (
+      <SectionCard title="Daily AI Plan">
+        <p>Invalid user ID.</p>
+      </SectionCard>
+    );
+  }
 
   return (
     <>

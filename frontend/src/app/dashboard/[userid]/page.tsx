@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useParams } from "next/navigation";
 import PageTitle from "@/components/PageTitle";
 import SectionCard from "@/components/SectionCard";
 import StatCard from "@/components/StatCard";
@@ -10,19 +11,17 @@ import { getDiagnosis } from "@/services/diagnosis";
 import { getLatestStudyPlan, generateStudyPlan } from "@/services/studyPlan";
 import { getHistory } from "@/services/history";
 
-export default function DashboardPage({
-  params,
-}: {
-  params: { userId: string };
-}) {
-  const userId = Number(params.userId);
-
+export default function DashboardPage() {
+  const params = useParams<{ userId: string }>();
+  const userId = Number(params?.userId ?? "");  
   const [user, setUser] = useState<any>(null);
   const [diagnosis, setDiagnosis] = useState<any>(null);
   const [plan, setPlan] = useState<any>(null);
   const [history, setHistory] = useState<any>(null);
 
   async function loadData() {
+    if (!userId || Number.isNaN(userId)) return;
+
     try {
       const [userData, diagnosisData, historyData] = await Promise.all([
         getUser(userId),
@@ -45,7 +44,8 @@ export default function DashboardPage({
   }
 
   async function handleGeneratePlan() {
-    if (!user) return;
+    if (!user || !userId || Number.isNaN(userId)) return;
+
     const result = await generateStudyPlan({
       user_id: userId,
       duration_weeks: 4,
@@ -68,6 +68,14 @@ export default function DashboardPage({
         value: Number(item.band_score || 0),
       }));
   }, [history]);
+
+  if (!userId || Number.isNaN(userId)) {
+    return (
+      <SectionCard title="Dashboard">
+        <p>Invalid user ID.</p>
+      </SectionCard>
+    );
+  }
 
   return (
     <>
@@ -132,7 +140,7 @@ export default function DashboardPage({
             <button style={btnStyle}>Study Plan</button>
           </a>
           <a href={`/daily-plan/${userId}`}>
-                <button style={btnStyle}>Daily Plan</button>
+            <button style={btnStyle}>Daily Plan</button>
           </a>
         </div>
       </SectionCard>
