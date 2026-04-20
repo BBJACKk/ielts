@@ -1,0 +1,12 @@
+{
+  "remaining_missing_question_text": [
+    {
+      "book_no": 13,
+      "test_no": 3,
+      "module": "listening",
+      "question_range": "1-16",
+      "status": "source PDF missing pages before Q17; checked rendered pages 52-58"
+    }
+  ],
+  "checked_images_dir": "D:/SELF/ielts/tmp_review_pages"
+}

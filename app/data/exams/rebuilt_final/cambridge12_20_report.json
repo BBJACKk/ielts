@@ -1,0 +1,35 @@
+{
+  "total_questions": 2880,
+  "by_book": {
+    "12": 320,
+    "13": 320,
+    "14": 320,
+    "15": 320,
+    "16": 320,
+    "17": 320,
+    "18": 320,
+    "19": 320,
+    "20": 320
+  },
+  "by_book_module": {
+    "12:listening": 160,
+    "12:reading": 160,
+    "13:listening": 160,
+    "13:reading": 160,
+    "14:listening": 160,
+    "14:reading": 160,
+    "15:listening": 160,
+    "15:reading": 160,
+    "16:listening": 160,
+    "16:reading": 160,
+    "17:listening": 160,
+    "17:reading": 160,
+    "18:listening": 160,
+    "18:reading": 160,
+    "19:listening": 160,
+    "19:reading": 160,
+    "20:listening": 160,
+    "20:reading": 160
+  },
+  "snapshot": "database repaired export"
+}

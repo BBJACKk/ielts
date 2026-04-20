@@ -1,0 +1,259 @@
+{
+  "collection": "grammar_lessons",
+  "source_title": "雅思基础语法配套课程讲义",
+  "source_id": "src_grammar",
+  "language": "zh-CN/en",
+  "total_lessons": 12,
+  "structure_only": true,
+  "items": [
+    {
+      "id": "grammar_001",
+      "lesson_no": 1,
+      "part": "第一部分 如何表达一件事？",
+      "title": "简单句的核心构成",
+      "category": "grammar",
+      "module": "general",
+      "level": "foundation",
+      "tags": [
+        "简单句",
+        "主语",
+        "谓语",
+        "句型"
+      ],
+      "suggested_sections": [
+        "课前思考",
+        "课堂讲解",
+        "例句",
+        "课后练习"
+      ]
+    },
+    {
+      "id": "grammar_002",
+      "lesson_no": 2,
+      "part": "第一部分 如何表达一件事？",
+      "title": "简单句的核心变化 —— 谓语动词的时态/情态/语态",
+      "category": "grammar",
+      "module": "general",
+      "level": "foundation",
+      "tags": [
+        "时态",
+        "情态",
+        "语态",
+        "谓语动词"
+      ],
+      "suggested_sections": [
+        "时态",
+        "情态",
+        "被动语态",
+        "课堂练习",
+        "课后练习"
+      ]
+    },
+    {
+      "id": "grammar_003",
+      "lesson_no": 3,
+      "part": "第一部分 如何表达一件事？",
+      "title": "简单句的扩展 —— 形容词/副词/介词短语",
+      "category": "grammar",
+      "module": "general",
+      "level": "foundation",
+      "tags": [
+        "形容词",
+        "副词",
+        "介词短语"
+      ],
+      "suggested_sections": [
+        "形容词/副词用法",
+        "比较级",
+        "介词短语",
+        "课后练习"
+      ]
+    },
+    {
+      "id": "grammar_004",
+      "lesson_no": 4,
+      "part": "第一部分 如何表达一件事？",
+      "title": "简单句的提升 —— 非谓语动词",
+      "category": "grammar",
+      "module": "general",
+      "level": "intermediate",
+      "tags": [
+        "非谓语",
+        "to do",
+        "doing",
+        "done"
+      ],
+      "suggested_sections": [
+        "概念",
+        "名词用法",
+        "定语/状语用法",
+        "课后练习"
+      ]
+    },
+    {
+      "id": "grammar_005",
+      "lesson_no": 5,
+      "part": "第一部分 如何表达一件事？",
+      "title": "简单句的综合运用",
+      "category": "grammar",
+      "module": "general",
+      "level": "intermediate",
+      "tags": [
+        "综合运用",
+        "简单句"
+      ],
+      "suggested_sections": [
+        "综合例句",
+        "句子分析",
+        "练习"
+      ]
+    },
+    {
+      "id": "grammar_006",
+      "lesson_no": 6,
+      "part": "第二部分 如何表达多件事？",
+      "title": "并列句",
+      "category": "grammar",
+      "module": "general",
+      "level": "intermediate",
+      "tags": [
+        "并列句",
+        "并列连词",
+        "省略"
+      ],
+      "suggested_sections": [
+        "构成",
+        "常见并列连词",
+        "并列句省略",
+        "练习"
+      ]
+    },
+    {
+      "id": "grammar_007",
+      "lesson_no": 7,
+      "part": "第二部分 如何表达多件事？",
+      "title": "复合句 —— 名词性从句",
+      "category": "grammar",
+      "module": "general",
+      "level": "intermediate",
+      "tags": [
+        "名词性从句",
+        "宾语从句",
+        "表语从句",
+        "主语从句",
+        "同位语从句"
+      ],
+      "suggested_sections": [
+        "四类名词性从句",
+        "宾语从句",
+        "表语从句",
+        "主语从句",
+        "同位语从句"
+      ]
+    },
+    {
+      "id": "grammar_008",
+      "lesson_no": 8,
+      "part": "第二部分 如何表达多件事？",
+      "title": "复合句 —— 定语从句",
+      "category": "grammar",
+      "module": "general",
+      "level": "intermediate",
+      "tags": [
+        "定语从句",
+        "关系词",
+        "限定性",
+        "非限定性"
+      ],
+      "suggested_sections": [
+        "先行词",
+        "关系词",
+        "分类",
+        "介词提前"
+      ]
+    },
+    {
+      "id": "grammar_009",
+      "lesson_no": 9,
+      "part": "第二部分 如何表达多件事？",
+      "title": "复合句 —— 状语从句",
+      "category": "grammar",
+      "module": "general",
+      "level": "intermediate",
+      "tags": [
+        "状语从句",
+        "时间",
+        "原因",
+        "条件",
+        "让步",
+        "比较"
+      ],
+      "suggested_sections": [
+        "定义",
+        "位置",
+        "写法",
+        "九类状语从句",
+        "练习"
+      ]
+    },
+    {
+      "id": "grammar_010",
+      "lesson_no": 10,
+      "part": "第三部分 如何解决特殊句式和长难句？",
+      "title": "特殊结构 —— 分裂结构/平行结构",
+      "category": "grammar",
+      "module": "general",
+      "level": "advanced",
+      "tags": [
+        "分裂结构",
+        "平行结构",
+        "特殊结构"
+      ],
+      "suggested_sections": [
+        "结构定义",
+        "识别",
+        "改写",
+        "练习"
+      ]
+    },
+    {
+      "id": "grammar_011",
+      "lesson_no": 11,
+      "part": "第三部分 如何解决特殊句式和长难句？",
+      "title": "特殊句式 —— 虚拟/倒装/强调",
+      "category": "grammar",
+      "module": "general",
+      "level": "advanced",
+      "tags": [
+        "虚拟语气",
+        "倒装",
+        "强调句"
+      ],
+      "suggested_sections": [
+        "虚拟",
+        "倒装",
+        "强调",
+        "练习"
+      ]
+    },
+    {
+      "id": "grammar_012",
+      "lesson_no": 12,
+      "part": "第三部分 如何解决特殊句式和长难句？",
+      "title": "长难句的综合运用",
+      "category": "grammar",
+      "module": "general",
+      "level": "advanced",
+      "tags": [
+        "长难句",
+        "综合分析"
+      ],
+      "suggested_sections": [
+        "分析步骤",
+        "综合例句",
+        "真题应用",
+        "练习"
+      ]
+    }
+  ]
+}

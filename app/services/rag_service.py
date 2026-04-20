@@ -1,6 +1,52 @@
+import json
 import os
 from app.config import KNOWLEDGE_DIR
 from app.ai.knowledge_agent import answer_with_knowledge_ai, answer_general_ai
+
+
+def format_json_knowledge(filename: str, content: str) -> str:
+    data = json.loads(content)
+    if not isinstance(data, dict):
+        return content
+
+    lines = [
+        f"File: {filename}",
+        f"Collection: {data.get('collection', filename)}",
+        f"Source title: {data.get('source_title', '')}",
+        f"Language: {data.get('language', '')}",
+    ]
+
+    items = data.get("items")
+    if isinstance(items, list):
+        for item in items:
+            if not isinstance(item, dict):
+                continue
+
+            title = item.get("title") or item.get("topic") or item.get("id")
+            module = item.get("module") or item.get("category")
+            level = item.get("level")
+            tags = item.get("tags") or []
+            tag_text = ", ".join(str(tag) for tag in tags)
+            lines.append(
+                f"- {title}; module={module}; level={level}; tags={tag_text}"
+            )
+            item_text = item.get("text") or item.get("content")
+            if item_text:
+                lines.append(str(item_text)[:1800])
+
+    return "\n".join(line for line in lines if line)
+
+
+def list_knowledge_sources() -> list[dict]:
+    manifest_path = os.path.join(KNOWLEDGE_DIR, "technique_sources.json")
+    if not os.path.exists(manifest_path):
+        return []
+
+    with open(manifest_path, "r", encoding="utf-8") as f:
+        payload = json.load(f)
+
+    sources = payload.get("sources", [])
+    return sources if isinstance(sources, list) else []
 
 
 def load_knowledge_documents() -> list[dict]:
@@ -15,11 +61,17 @@ def load_knowledge_documents() -> list[dict]:
         if not os.path.isfile(path):
             continue
 
-        if not filename.lower().endswith((".txt", ".md")):
+        if not filename.lower().endswith((".txt", ".md", ".json")):
             continue
 
         with open(path, "r", encoding="utf-8") as f:
             content = f.read()
+
+        if filename.lower().endswith(".json"):
+            try:
+                content = format_json_knowledge(filename, content)
+            except json.JSONDecodeError:
+                continue
 
         docs.append({
             "filename": filename,

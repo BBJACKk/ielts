@@ -2,14 +2,15 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+APP_DIR = Path(__file__).resolve().parent
+BASE_DIR = APP_DIR.parent
 load_dotenv(BASE_DIR / ".env")
 
 APP_NAME = "IELTS AI Coach API"
 APP_VERSION = "1.0.0"
 APP_ENV = os.getenv("APP_ENV", "development")
 
-DATA_DIR = BASE_DIR / "data"
+DATA_DIR = APP_DIR / "data"
 UPLOAD_DIR = DATA_DIR / "uploads"
 KNOWLEDGE_DIR = DATA_DIR / "knowledge"
 
@@ -24,6 +25,10 @@ AUTO_CREATE_TABLES = os.getenv("AUTO_CREATE_TABLES", "true").lower() == "true"
 CORS_ORIGINS = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "http://localhost:3001",
+    "http://127.0.0.1:3001",
+    "http://localhost:3002",
+    "http://127.0.0.1:3002",
 ]
 
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "zhipu")

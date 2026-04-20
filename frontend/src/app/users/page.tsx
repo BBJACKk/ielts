@@ -24,19 +24,32 @@ export default function UsersPage() {
 
   const [users, setUsers] = useState<UserItem[]>([]);
   const [loading, setLoading] = useState(false);
+  const [loadingUsers, setLoadingUsers] = useState(false);
+  const [error, setError] = useState("");
 
   async function loadUsers() {
-    const data = await getAllUsers();
-    setUsers(data);
+    setLoadingUsers(true);
+    setError("");
+
+    try {
+      const data = await getAllUsers();
+      setUsers(data);
+    } catch {
+      setError("Unable to load users. Please check that the backend API is running.");
+    } finally {
+      setLoadingUsers(false);
+    }
   }
 
   useEffect(() => {
-    loadUsers();
+    void loadUsers();
   }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
+    setError("");
+
     try {
       await createUser(form);
       setForm({
@@ -46,6 +59,8 @@ export default function UsersPage() {
         weekly_study_hours: 10,
       });
       await loadUsers();
+    } catch {
+      setError("Unable to create user. Please check the backend API and email value.");
     } finally {
       setLoading(false);
     }
@@ -54,6 +69,8 @@ export default function UsersPage() {
   return (
     <>
       <PageTitle title="Users" subtitle="Create and manage learners." />
+
+      {error ? <div style={errorStyle}>{error}</div> : null}
 
       <SectionCard title="Create User">
         <form onSubmit={handleSubmit} style={{ display: "grid", gap: 12 }}>
@@ -92,6 +109,10 @@ export default function UsersPage() {
 
       <SectionCard title="User List">
         <div style={{ display: "grid", gap: 12 }}>
+          {loadingUsers ? <div style={{ color: "#6b7280" }}>Loading users...</div> : null}
+          {!loadingUsers && users.length === 0 ? (
+            <div style={{ color: "#6b7280" }}>No users found.</div>
+          ) : null}
           {users.map((user) => (
             <div key={user.id} style={userCardStyle}>
               <div>
@@ -133,4 +154,13 @@ const userCardStyle: React.CSSProperties = {
   borderRadius: 14,
   padding: 16,
   background: "#fff",
+};
+
+const errorStyle: React.CSSProperties = {
+  padding: 12,
+  marginBottom: 20,
+  borderRadius: 8,
+  background: "#fee2e2",
+  color: "#991b1b",
+  border: "1px solid #fecaca",
 };

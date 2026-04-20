@@ -10,3 +10,8 @@ export async function askKnowledge(query: string, userId?: number, module?: stri
   });
   return res.data;
 }
+
+export async function getKnowledgeSources() {
+  const res = await api.get("/knowledge/sources");
+  return res.data;
+}

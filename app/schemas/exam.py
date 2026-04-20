@@ -1,0 +1,56 @@
+from pydantic import BaseModel, ConfigDict
+
+
+class ExamQuestionOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    book_no: int
+    test_no: int
+    module: str
+    part_or_passage: str | None = None
+    question_no: int
+    question_type: str | None = None
+    instruction: str | None = None
+    question_text: str
+    options: str | None = None
+    answer: str | None = None
+    has_answer: bool
+    source_page: int | None = None
+    source_file: str | None = None
+
+
+class ExamQuestionList(BaseModel):
+    total: int
+    items: list[ExamQuestionOut]
+
+
+class ExamSetSummary(BaseModel):
+    book_no: int
+    test_no: int
+    module: str
+    question_count: int
+    answered_count: int
+
+
+class ExamQuestionTypeSummary(BaseModel):
+    module: str
+    question_type: str | None
+    question_count: int
+
+
+class ExamQualitySummary(BaseModel):
+    book_no: int
+    total_count: int
+    answered_count: int
+    missing_answer_count: int
+    needs_review_count: int
+
+
+class ExamAudioTrack(BaseModel):
+    book_no: int
+    test_no: int
+    part_no: int
+    label: str
+    url: str
+    file_name: str

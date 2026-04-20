@@ -1,0 +1,77 @@
+{
+  "summary": {
+    "total_questions": 2880,
+    "answered_count": 2880,
+    "missing_answer_count": 0,
+    "needs_review_count": 0,
+    "suspicious_answer_count": 0
+  },
+  "quality_by_book": [
+    {
+      "book_no": 12,
+      "total_count": 320,
+      "answered_count": 320,
+      "missing_answer_count": 0,
+      "needs_review_count": 0
+    },
+    {
+      "book_no": 13,
+      "total_count": 320,
+      "answered_count": 320,
+      "missing_answer_count": 0,
+      "needs_review_count": 0
+    },
+    {
+      "book_no": 14,
+      "total_count": 320,
+      "answered_count": 320,
+      "missing_answer_count": 0,
+      "needs_review_count": 0
+    },
+    {
+      "book_no": 15,
+      "total_count": 320,
+      "answered_count": 320,
+      "missing_answer_count": 0,
+      "needs_review_count": 0
+    },
+    {
+      "book_no": 16,
+      "total_count": 320,
+      "answered_count": 320,
+      "missing_answer_count": 0,
+      "needs_review_count": 0
+    },
+    {
+      "book_no": 17,
+      "total_count": 320,
+      "answered_count": 320,
+      "missing_answer_count": 0,
+      "needs_review_count": 0
+    },
+    {
+      "book_no": 18,
+      "total_count": 320,
+      "answered_count": 320,
+      "missing_answer_count": 0,
+      "needs_review_count": 0
+    },
+    {
+      "book_no": 19,
+      "total_count": 320,
+      "answered_count": 320,
+      "missing_answer_count": 0,
+      "needs_review_count": 0
+    },
+    {
+      "book_no": 20,
+      "total_count": 320,
+      "answered_count": 320,
+      "missing_answer_count": 0,
+      "needs_review_count": 0
+    }
+  ],
+  "remaining_review": [],
+  "missing_answers_by_set": [],
+  "suspicious_answers": []
+}

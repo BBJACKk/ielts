@@ -4,9 +4,14 @@ from sqlalchemy.orm import Session
 from app.database import get_db
 from app.models.user import User
 from app.models.mistake_record import MistakeRecord
-from app.services.rag_service import answer_knowledge_query
+from app.services.rag_service import answer_knowledge_query, list_knowledge_sources
 
 router = APIRouter(prefix="/knowledge", tags=["Knowledge"])
+
+
+@router.get("/sources")
+def get_knowledge_sources():
+    return {"sources": list_knowledge_sources()}
 
 
 @router.get("/ask")

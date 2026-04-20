@@ -1,0 +1,3040 @@
+{
+  "extracted": 1957,
+  "extraction": [
+    {
+      "book_no": 12,
+      "first_answer_key_page": 116,
+      "pages": [
+        {
+          "pdf_page": 116,
+          "test_no": 1,
+          "module": "listening",
+          "answer_count": 38
+        },
+        {
+          "pdf_page": 117,
+          "test_no": 1,
+          "module": "reading",
+          "answer_count": 39
+        },
+        {
+          "pdf_page": 118,
+          "test_no": 2,
+          "module": "listening",
+          "answer_count": 36
+        },
+        {
+          "pdf_page": 119,
+          "test_no": 2,
+          "module": "reading",
+          "answer_count": 39
+        },
+        {
+          "pdf_page": 120,
+          "test_no": 3,
+          "module": "listening",
+          "answer_count": 37
+        },
+        {
+          "pdf_page": 121,
+          "test_no": 3,
+          "module": "reading",
+          "answer_count": 39
+        },
+        {
+          "pdf_page": 122,
+          "test_no": 4,
+          "module": "listening",
+          "answer_count": 36
+        },
+        {
+          "pdf_page": 123,
+          "test_no": 4,
+          "module": "reading",
+          "answer_count": 38
+        }
+      ],
+      "source": "C:\\Users\\BBJACK\\Desktop\\IELTS\\Book\\Cambridge 12.zip"
+    },
+    {
+      "book_no": 13,
+      "first_answer_key_page": 117,
+      "pages": [
+        {
+          "pdf_page": 117,
+          "test_no": 1,
+          "module": "listening",
+          "answer_count": 40
+        },
+        {
+          "pdf_page": 118,
+          "test_no": 1,
+          "module": "reading",
+          "answer_count": 40
+        },
+        {
+          "pdf_page": 119,
+          "test_no": 2,
+          "module": "listening",
+          "answer_count": 37
+        },
+        {
+          "pdf_page": 120,
+          "test_no": 2,
+          "module": "reading",
+          "answer_count": 38
+        },
+        {
+          "pdf_page": 121,
+          "test_no": 3,
+          "module": "listening",
+          "answer_count": 37
+        },
+        {
+          "pdf_page": 122,
+          "test_no": 3,
+          "module": "reading",
+          "answer_count": 40
+        },
+        {
+          "pdf_page": 123,
+          "test_no": 4,
+          "module": "listening",
+          "answer_count": 35
+        },
+        {
+          "pdf_page": 124,
+          "test_no": 4,
+          "module": "reading",
+          "answer_count": 40
+        }
+      ],
+      "source": "C:\\Users\\BBJACK\\Desktop\\IELTS\\Book\\Cambridge 13.zip"
+    },
+    {
+      "book_no": 14,
+      "first_answer_key_page": 110,
+      "pages": [
+        {
+          "pdf_page": 110,
+          "test_no": 1,
+          "module": "listening",
+          "answer_count": 22
+        },
+        {
+          "pdf_page": 111,
+          "test_no": 1,
+          "module": "reading",
+          "answer_count": 39
+        },
+        {
+          "pdf_page": 112,
+          "test_no": 2,
+          "module": "listening",
+          "answer_count": 20
+        },
+        {
+          "pdf_page": 113,
+          "test_no": 2,
+          "module": "reading",
+          "answer_count": 38
+        },
+        {
+          "pdf_page": 114,
+          "test_no": 3,
+          "module": "listening",
+          "answer_count": 21
+        },
+        {
+          "pdf_page": 115,
+          "test_no": 3,
+          "module": "reading",
+          "answer_count": 40
+        },
+        {
+          "pdf_page": 116,
+          "test_no": 4,
+          "module": "listening",
+          "answer_count": 19
+        },
+        {
+          "pdf_page": 117,
+          "test_no": 4,
+          "module": "reading",
+          "answer_count": 40
+        }
+      ],
+      "source": "C:\\Users\\BBJACK\\Desktop\\IELTS\\Book\\Cambridge 14.zip"
+    },
+    {
+      "book_no": 15,
+      "first_answer_key_page": 121,
+      "pages": [
+        {
+          "pdf_page": 121,
+          "test_no": 1,
+          "module": "listening",
+          "answer_count": 40
+        },
+        {
+          "pdf_page": 122,
+          "test_no": 1,
+          "module": "reading",
+          "answer_count": 39
+        },
+        {
+          "pdf_page": 123,
+          "test_no": 2,
+          "module": "listening",
+          "answer_count": 40
+        },
+        {
+          "pdf_page": 124,
+          "test_no": 2,
+          "module": "reading",
+          "answer_count": 37
+        },
+        {
+          "pdf_page": 125,
+          "test_no": 3,
+          "module": "listening",
+          "answer_count": 39
+        },
+        {
+          "pdf_page": 126,
+          "test_no": 3,
+          "module": "reading",
+          "answer_count": 40
+        },
+        {
+          "pdf_page": 127,
+          "test_no": 4,
+          "module": "listening",
+          "answer_count": 40
+        },
+        {
+          "pdf_page": 128,
+          "test_no": 4,
+          "module": "reading",
+          "answer_count": 39
+        }
+      ],
+      "source": "C:\\Users\\BBJACK\\Desktop\\IELTS\\Book\\Cambridge 15.zip"
+    },
+    {
+      "book_no": 16,
+      "first_answer_key_page": 121,
+      "pages": [
+        {
+          "pdf_page": 121,
+          "test_no": 1,
+          "module": "listening",
+          "answer_count": 23
+        },
+        {
+          "pdf_page": 122,
+          "test_no": 1,
+          "module": "reading",
+          "answer_count": 28
+        },
+        {
+          "pdf_page": 123,
+          "test_no": 2,
+          "module": "listening",
+          "answer_count": 40
+        },
+        {
+          "pdf_page": 124,
+          "test_no": 2,
+          "module": "reading",
+          "answer_count": 28
+        },
+        {
+          "pdf_page": 125,
+          "test_no": 3,
+          "module": "listening",
+          "answer_count": 37
+        },
+        {
+          "pdf_page": 126,
+          "test_no": 3,
+          "module": "reading",
+          "answer_count": 30
+        },
+        {
+          "pdf_page": 127,
+          "test_no": 4,
+          "module": "listening",
+          "answer_count": 35
+        },
+        {
+          "pdf_page": 128,
+          "test_no": 4,
+          "module": "reading",
+          "answer_count": 27
+        }
+      ],
+      "source": "C:\\Users\\BBJACK\\Desktop\\IELTS\\Book\\Cambridge 16.zip"
+    },
+    {
+      "book_no": 18,
+      "first_answer_key_page": 121,
+      "pages": [
+        {
+          "pdf_page": 121,
+          "test_no": 1,
+          "module": "listening",
+          "answer_count": 28
+        },
+        {
+          "pdf_page": 122,
+          "test_no": 1,
+          "module": "reading",
+          "answer_count": 31
+        },
+        {
+          "pdf_page": 123,
+          "test_no": 2,
+          "module": "listening",
+          "answer_count": 40
+        },
+        {
+          "pdf_page": 124,
+          "test_no": 2,
+          "module": "reading",
+          "answer_count": 31
+        },
+        {
+          "pdf_page": 125,
+          "test_no": 3,
+          "module": "listening",
+          "answer_count": 39
+        },
+        {
+          "pdf_page": 126,
+          "test_no": 3,
+          "module": "reading",
+          "answer_count": 30
+        },
+        {
+          "pdf_page": 127,
+          "test_no": 4,
+          "module": "listening",
+          "answer_count": 40
+        },
+        {
+          "pdf_page": 128,
+          "test_no": 4,
+          "module": "reading",
+          "answer_count": 29
+        }
+      ],
+      "source": "C:\\Users\\BBJACK\\Desktop\\IELTS\\Book\\Cambridge 18.zip"
+    },
+    {
+      "book_no": 19,
+      "first_answer_key_page": 121,
+      "pages": [
+        {
+          "pdf_page": 121,
+          "test_no": 1,
+          "module": "listening",
+          "answer_count": 29
+        },
+        {
+          "pdf_page": 122,
+          "test_no": 1,
+          "module": "reading",
+          "answer_count": 33
+        },
+        {
+          "pdf_page": 123,
+          "test_no": 2,
+          "module": "listening",
+          "answer_count": 40
+        },
+        {
+          "pdf_page": 124,
+          "test_no": 2,
+          "module": "reading",
+          "answer_count": 31
+        },
+        {
+          "pdf_page": 125,
+          "test_no": 3,
+          "module": "listening",
+          "answer_count": 39
+        },
+        {
+          "pdf_page": 126,
+          "test_no": 3,
+          "module": "reading",
+          "answer_count": 33
+        },
+        {
+          "pdf_page": 127,
+          "test_no": 4,
+          "module": "listening",
+          "answer_count": 40
+        },
+        {
+          "pdf_page": 128,
+          "test_no": 4,
+          "module": "reading",
+          "answer_count": 34
+        }
+      ],
+      "source": "C:\\Users\\BBJACK\\Desktop\\IELTS\\Book\\Cambridge 19.zip"
+    }
+  ],
+  "import": {
+    "filled_missing": 67,
+    "overwritten": 0,
+    "same_existing": 1560,
+    "conflicts": 330,
+    "unmatched": 0,
+    "conflict_items": [
+      {
+        "book_no": 12,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 1,
+        "existing": "4 G",
+        "incoming": "mountains"
+      },
+      {
+        "book_no": 12,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 15,
+        "existing": "IN EITHER ORDER A E",
+        "incoming": "IN EITHER ORDER A A"
+      },
+      {
+        "book_no": 12,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 16,
+        "existing": "IN EITHER ORDER A E",
+        "incoming": "IN EITHER ORDER A A"
+      },
+      {
+        "book_no": 12,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 20,
+        "existing": "8B",
+        "incoming": "B"
+      },
+      {
+        "book_no": 12,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 17,
+        "existing": "contact/meetings",
+        "incoming": "contact / meetings"
+      },
+      {
+        "book_no": 12,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 18,
+        "existing": "huntidesire",
+        "incoming": "hunt / desire"
+      },
+      {
+        "book_no": 12,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 19,
+        "existing": "aimless/empty",
+        "incoming": "aimless / empty"
+      },
+      {
+        "book_no": 12,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 23,
+        "existing": "FALSE 3° FALSE",
+        "incoming": "FALSE"
+      },
+      {
+        "book_no": 12,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "34 investigators",
+        "incoming": "TRUE"
+      },
+      {
+        "book_no": 12,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 27,
+        "existing": "vi 11° recycled",
+        "incoming": "svi"
+      },
+      {
+        "book_no": 12,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 28,
+        "existing": "viii",
+        "incoming": "S=viii"
+      },
+      {
+        "book_no": 12,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 35,
+        "existing": "evidence 15° triumph",
+        "incoming": "evidence"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 4,
+        "existing": "scientist",
+        "incoming": "_ scientist"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 9,
+        "existing": "outdoor",
+        "incoming": "_ outdoor"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 18,
+        "existing": "E£",
+        "incoming": "E"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 28,
+        "existing": "OD",
+        "incoming": "D"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 30,
+        "existing": "A 1°68",
+        "incoming": "A"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 31,
+        "existing": "bullying 12, C",
+        "incoming": "bullying"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 32,
+        "existing": "superiority 13, A",
+        "incoming": "superiority"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 35,
+        "existing": "absence",
+        "incoming": "26-40"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 2,
+        "existing": "8 304H",
+        "incoming": "B"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 4,
+        "existing": "0",
+        "incoming": "D"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 9,
+        "existing": "A 10811 IN EITHER ORDER mo",
+        "incoming": "A"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 12,
+        "existing": "IN EITHER ORDER C and Answer Keys",
+        "incoming": "IN EITHER ORDER C D"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 13,
+        "existing": "IN EITHER ORDER C and Answer Keys",
+        "incoming": "IN EITHER ORDER C D"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 16,
+        "existing": "viii 37: D",
+        "incoming": "vii"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 20,
+        "existing": "iii 21° TRUE",
+        "incoming": "iii"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "34 NO",
+        "incoming": "farmer"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 29,
+        "existing": "Stroop Task D",
+        "incoming": "Stroop Task"
+      },
+      {
+        "book_no": 12,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 39,
+        "existing": "8B 19° vii",
+        "incoming": "B"
+      },
+      {
+        "book_no": 12,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 31,
+        "existing": "insects D",
+        "incoming": "insects"
+      },
+      {
+        "book_no": 12,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 32,
+        "existing": "behaviour/behavior E",
+        "incoming": "behaviour / behavior"
+      },
+      {
+        "book_no": 12,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 34,
+        "existing": "complex/complicated A",
+        "incoming": "complex / complicated"
+      },
+      {
+        "book_no": 12,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 35,
+        "existing": "reproduction/breeding c",
+        "incoming": "I 26-40"
+      },
+      {
+        "book_no": 12,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 40,
+        "existing": "cost(s)/price(s)/bill(s)",
+        "incoming": "cost(s) / price(s) / bill(s)"
+      },
+      {
+        "book_no": 12,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 15,
+        "existing": "H",
+        "incoming": "4H"
+      },
+      {
+        "book_no": 12,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 19,
+        "existing": "39° nature",
+        "incoming": "I"
+      },
+      {
+        "book_no": 12,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 33,
+        "existing": "work/study",
+        "incoming": "work / study"
+      },
+      {
+        "book_no": 12,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 36,
+        "existing": "lively 47 OF",
+        "incoming": "lively"
+      },
+      {
+        "book_no": 12,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 13,
+        "existing": "21 «F",
+        "incoming": "FALSE"
+      },
+      {
+        "book_no": 12,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 18,
+        "existing": "C 39° financial",
+        "incoming": "C"
+      },
+      {
+        "book_no": 12,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "34 YES",
+        "incoming": "YES"
+      },
+      {
+        "book_no": 12,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 28,
+        "existing": "ii",
+        "incoming": "Oi"
+      },
+      {
+        "book_no": 12,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 40,
+        "existing": "shareholders/investors",
+        "incoming": "shareholders / investors"
+      },
+      {
+        "book_no": 13,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 1,
+        "existing": "2",
+        "incoming": "choose"
+      },
+      {
+        "book_no": 13,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 2,
+        "existing": "2",
+        "incoming": "_sprivate"
+      },
+      {
+        "book_no": 13,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 3,
+        "existing": "B",
+        "incoming": "20 / twenty percent"
+      },
+      {
+        "book_no": 13,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 4,
+        "existing": "5",
+        "incoming": "healthy"
+      },
+      {
+        "book_no": 13,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 5,
+        "existing": "D",
+        "incoming": "_ bones"
+      },
+      {
+        "book_no": 13,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 6,
+        "existing": "7",
+        "incoming": "lecture"
+      },
+      {
+        "book_no": 13,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 7,
+        "existing": "G",
+        "incoming": "Arretsa"
+      },
+      {
+        "book_no": 13,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 8,
+        "existing": "9 0 s",
+        "incoming": "vegetarian"
+      },
+      {
+        "book_no": 13,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 9,
+        "existing": "H",
+        "incoming": "market"
+      },
+      {
+        "book_no": 13,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 10,
+        "existing": "I",
+        "incoming": "knife"
+      },
+      {
+        "book_no": 13,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 5,
+        "existing": "vi",
+        "incoming": "season"
+      },
+      {
+        "book_no": 13,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 8,
+        "existing": "viii",
+        "incoming": "FALSE"
+      },
+      {
+        "book_no": 13,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 15,
+        "existing": "vi",
+        "incoming": "svi"
+      },
+      {
+        "book_no": 13,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 22,
+        "existing": "vec",
+        "incoming": "D"
+      },
+      {
+        "book_no": 13,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "4 iv",
+        "incoming": "curiosity"
+      },
+      {
+        "book_no": 13,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 2,
+        "existing": "2",
+        "incoming": "insurance"
+      },
+      {
+        "book_no": 13,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 3,
+        "existing": "4",
+        "incoming": "Jerriz"
+      },
+      {
+        "book_no": 13,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 5,
+        "existing": "6",
+        "incoming": "stadium"
+      },
+      {
+        "book_no": 13,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 7,
+        "existing": "B",
+        "incoming": "coffee"
+      },
+      {
+        "book_no": 13,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 9,
+        "existing": "02",
+        "incoming": "route"
+      },
+      {
+        "book_no": 13,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 25,
+        "existing": "tw enty-five stadium park coffee leader route lights",
+        "incoming": "A"
+      },
+      {
+        "book_no": 13,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 4,
+        "existing": "B",
+        "incoming": "wealth"
+      },
+      {
+        "book_no": 13,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 5,
+        "existing": "F",
+        "incoming": "_ indigestion"
+      },
+      {
+        "book_no": 13,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 6,
+        "existing": "B",
+        "incoming": "India"
+      },
+      {
+        "book_no": 13,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 7,
+        "existing": "E",
+        "incoming": "camels"
+      },
+      {
+        "book_no": 13,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 8,
+        "existing": "A",
+        "incoming": "Alexanaria"
+      },
+      {
+        "book_no": 13,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 9,
+        "existing": "B",
+        "incoming": "Venice"
+      },
+      {
+        "book_no": 13,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 33,
+        "existing": "C",
+        "incoming": "CC"
+      },
+      {
+        "book_no": 13,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 10,
+        "existing": "cafe",
+        "incoming": "café"
+      },
+      {
+        "book_no": 13,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 1,
+        "existing": "2",
+        "incoming": "furniture"
+      },
+      {
+        "book_no": 13,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 2,
+        "existing": "2",
+        "incoming": "sugar"
+      },
+      {
+        "book_no": 13,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 3,
+        "existing": "4",
+        "incoming": "ropes"
+      },
+      {
+        "book_no": 13,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 4,
+        "existing": "5",
+        "incoming": "charcoal"
+      },
+      {
+        "book_no": 13,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 5,
+        "existing": "6",
+        "incoming": "bowls"
+      },
+      {
+        "book_no": 13,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 6,
+        "existing": "7",
+        "incoming": "hormones"
+      },
+      {
+        "book_no": 13,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 7,
+        "existing": "B",
+        "incoming": "cosmetics"
+      },
+      {
+        "book_no": 13,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 8,
+        "existing": "9",
+        "incoming": "dynamite"
+      },
+      {
+        "book_no": 13,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 9,
+        "existing": "fathers / dads c H A B D27",
+        "incoming": "FALSE"
+      },
+      {
+        "book_no": 13,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "EE",
+        "incoming": "E"
+      },
+      {
+        "book_no": 13,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 28,
+        "existing": "29",
+        "incoming": "H"
+      },
+      {
+        "book_no": 13,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 30,
+        "existing": "31",
+        "incoming": "B"
+      },
+      {
+        "book_no": 13,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 38,
+        "existing": "39",
+        "incoming": "A"
+      },
+      {
+        "book_no": 13,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 40,
+        "existing": "0",
+        "incoming": "A"
+      },
+      {
+        "book_no": 13,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 30,
+        "existing": "31 destruction",
+        "incoming": "IN EITHER ORDER D E"
+      },
+      {
+        "book_no": 13,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 1,
+        "existing": "2",
+        "incoming": "FALSE"
+      },
+      {
+        "book_no": 13,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 2,
+        "existing": "2",
+        "incoming": "FALSE"
+      },
+      {
+        "book_no": 13,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 3,
+        "existing": "4",
+        "incoming": "TRUE"
+      },
+      {
+        "book_no": 13,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 4,
+        "existing": "A D E c F G F 0",
+        "incoming": "TRUE"
+      },
+      {
+        "book_no": 13,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 5,
+        "existing": "6",
+        "incoming": "FALSE"
+      },
+      {
+        "book_no": 13,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 6,
+        "existing": "7",
+        "incoming": "TRUE"
+      },
+      {
+        "book_no": 13,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 7,
+        "existing": "B",
+        "incoming": "NOT GIVEN"
+      },
+      {
+        "book_no": 13,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 8,
+        "existing": "9",
+        "incoming": "TRUE"
+      },
+      {
+        "book_no": 13,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 9,
+        "existing": "02",
+        "incoming": "wool"
+      },
+      {
+        "book_no": 13,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "4",
+        "incoming": "F"
+      },
+      {
+        "book_no": 13,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 29,
+        "existing": "8B",
+        "incoming": "B"
+      },
+      {
+        "book_no": 14,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 12,
+        "existing": "IN EITHER ORDER",
+        "incoming": "IN EITHER ORDER A C"
+      },
+      {
+        "book_no": 14,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 14,
+        "existing": "IN EITHER ORDER B E",
+        "incoming": "IN EITHER ORDER B E B G G A A C"
+      },
+      {
+        "book_no": 14,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 31,
+        "existing": "industry A c",
+        "incoming": "industry"
+      },
+      {
+        "book_no": 14,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 2,
+        "existing": "rules",
+        "incoming": "srules"
+      },
+      {
+        "book_no": 14,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 19,
+        "existing": "IN EITHER ORDER B D 18-",
+        "incoming": "IN EITHER ORDER B"
+      },
+      {
+        "book_no": 14,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 20,
+        "existing": "IN EITHER ORDER B D 18-",
+        "incoming": "IN EITHER ORDER B"
+      },
+      {
+        "book_no": 14,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 40,
+        "existing": "characteristics 27-",
+        "incoming": "characteristics"
+      },
+      {
+        "book_no": 14,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 3,
+        "existing": "manager",
+        "incoming": "weeks"
+      },
+      {
+        "book_no": 14,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 17,
+        "existing": "D",
+        "incoming": "I 18-26"
+      },
+      {
+        "book_no": 14,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 25,
+        "existing": "E",
+        "incoming": "EE"
+      },
+      {
+        "book_no": 14,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "34 viii",
+        "incoming": "cholera"
+      },
+      {
+        "book_no": 14,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 27,
+        "existing": "vi",
+        "incoming": "svi"
+      },
+      {
+        "book_no": 14,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 28,
+        "existing": "11 gifts",
+        "incoming": "Ci"
+      },
+      {
+        "book_no": 14,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 36,
+        "existing": "perfectionists",
+        "incoming": "__ perfectionists"
+      },
+      {
+        "book_no": 14,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 12,
+        "existing": "IN EITHER ORDER",
+        "incoming": "IN EITHER ORDER A E"
+      },
+      {
+        "book_no": 14,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 14,
+        "existing": "IN EITHER ORDER B E",
+        "incoming": "IN EITHER ORDER B E F A E G D C yu score"
+      },
+      {
+        "book_no": 14,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 17,
+        "existing": "E",
+        "incoming": "a 18~27"
+      },
+      {
+        "book_no": 14,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 29,
+        "existing": "E",
+        "incoming": "EE"
+      },
+      {
+        "book_no": 14,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 31,
+        "existing": "violin A E",
+        "incoming": "violin"
+      },
+      {
+        "book_no": 14,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 15,
+        "existing": "H",
+        "incoming": "3H"
+      },
+      {
+        "book_no": 14,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 20,
+        "existing": "E 18-",
+        "incoming": "E"
+      },
+      {
+        "book_no": 14,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 40,
+        "existing": "targeted 27-",
+        "incoming": "targeted"
+      },
+      {
+        "book_no": 14,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 20,
+        "existing": "IN EITHER ORDER A D",
+        "incoming": "IN EITHER ORDER A D su score"
+      },
+      {
+        "book_no": 14,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 1,
+        "existing": "four/",
+        "incoming": "four / 4"
+      },
+      {
+        "book_no": 14,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 2,
+        "existing": "young D",
+        "incoming": "young"
+      },
+      {
+        "book_no": 14,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 4,
+        "existing": "light B",
+        "incoming": "light"
+      },
+      {
+        "book_no": 14,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 5,
+        "existing": "aggressively E",
+        "incoming": "aggressively"
+      },
+      {
+        "book_no": 14,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 22,
+        "existing": "3 wnradatnre",
+        "incoming": "NOT GIVEN"
+      },
+      {
+        "book_no": 14,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 23,
+        "existing": "IN EITHER ORDER",
+        "incoming": "IN EITHER ORDER B D"
+      },
+      {
+        "book_no": 14,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 24,
+        "existing": "IN EITHER ORDER",
+        "incoming": "IN EITHER ORDER B D"
+      },
+      {
+        "book_no": 14,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 25,
+        "existing": "IN EITHER ORDER",
+        "incoming": "IN EITHER ORDER B E"
+      },
+      {
+        "book_no": 14,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "33 NOT GIVEN",
+        "incoming": "IN EITHER ORDER B E"
+      },
+      {
+        "book_no": 15,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 28,
+        "existing": "29&",
+        "incoming": "A"
+      },
+      {
+        "book_no": 15,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 30,
+        "existing": "IN EITHER ORDER B D 1A",
+        "incoming": "IN EITHER ORDER B D"
+      },
+      {
+        "book_no": 15,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 32,
+        "existing": "oil 13, A",
+        "incoming": "oil"
+      },
+      {
+        "book_no": 15,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 23,
+        "existing": "IN EITHER ORDER G D",
+        "incoming": "IN EITHER ORDER C D"
+      },
+      {
+        "book_no": 15,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 24,
+        "existing": "IN EITHER ORDER G D",
+        "incoming": "IN EITHER ORDER C D"
+      },
+      {
+        "book_no": 15,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 26,
+        "existing": "8B",
+        "incoming": "B"
+      },
+      {
+        "book_no": 15,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 27,
+        "existing": "OD",
+        "incoming": "D"
+      },
+      {
+        "book_no": 15,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 38,
+        "existing": "fish(es)",
+        "incoming": "_ fish(es)"
+      },
+      {
+        "book_no": 15,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 5,
+        "existing": "6",
+        "incoming": "E"
+      },
+      {
+        "book_no": 15,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 10,
+        "existing": "mobile 41 dangerous",
+        "incoming": "mobile"
+      },
+      {
+        "book_no": 15,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 17,
+        "existing": "A genetic traits heat loss ears",
+        "incoming": "A"
+      },
+      {
+        "book_no": 15,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 19,
+        "existing": "heat loss",
+        "incoming": "heatloss"
+      },
+      {
+        "book_no": 15,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 23,
+        "existing": "8B",
+        "incoming": "B"
+      },
+      {
+        "book_no": 15,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 30,
+        "existing": "8B",
+        "incoming": "B"
+      },
+      {
+        "book_no": 15,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 9,
+        "existing": "materials miners",
+        "incoming": "materials"
+      },
+      {
+        "book_no": 15,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 11,
+        "existing": "family collectors income",
+        "incoming": "family"
+      },
+      {
+        "book_no": 15,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 14,
+        "existing": "iii",
+        "incoming": "shi"
+      },
+      {
+        "book_no": 15,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 20,
+        "existing": "i",
+        "incoming": "j"
+      },
+      {
+        "book_no": 15,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 31,
+        "existing": "E£",
+        "incoming": "E"
+      },
+      {
+        "book_no": 15,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 34,
+        "existing": "8B",
+        "incoming": "B"
+      },
+      {
+        "book_no": 15,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 1,
+        "existing": "D",
+        "incoming": "journalist"
+      },
+      {
+        "book_no": 15,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 13,
+        "existing": "G 14, 4H",
+        "incoming": "G"
+      },
+      {
+        "book_no": 15,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 23,
+        "existing": "8B",
+        "incoming": "B"
+      },
+      {
+        "book_no": 15,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 27,
+        "existing": "8B",
+        "incoming": "B"
+      },
+      {
+        "book_no": 15,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 6,
+        "existing": "its / huarango / the) branches",
+        "incoming": "(its / huarango / the) branches"
+      },
+      {
+        "book_no": 15,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 7,
+        "existing": "INEITHER ORDER (BOTH REQUIRED",
+        "incoming": "IN EITHER ORDER FOR ONE MARK) leaves (and) bark"
+      },
+      {
+        "book_no": 15,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 28,
+        "existing": "41 TRUE",
+        "incoming": "EEE"
+      },
+      {
+        "book_no": 15,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 29,
+        "existing": "F 42 FALSE 30H 43 NOT GIVEN",
+        "incoming": "F"
+      },
+      {
+        "book_no": 15,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 30,
+        "existing": "4H",
+        "incoming": "H"
+      },
+      {
+        "book_no": 15,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 36,
+        "existing": "NOT GIVEN 45 FALSE",
+        "incoming": "NO7 GIVEN"
+      },
+      {
+        "book_no": 15,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 39,
+        "existing": "NOT GIVEN 48 FALSE",
+        "incoming": "NOT GIVEN"
+      },
+      {
+        "book_no": 15,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 40,
+        "existing": "D 49 TRUE",
+        "incoming": "D"
+      },
+      {
+        "book_no": 16,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 2,
+        "existing": "tower c 3° car E",
+        "incoming": "tower"
+      },
+      {
+        "book_no": 16,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 4,
+        "existing": "animals 23824 IN EITHER ORDER",
+        "incoming": "animals"
+      },
+      {
+        "book_no": 16,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 5,
+        "existing": "bridge B",
+        "incoming": "bridge"
+      },
+      {
+        "book_no": 16,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 6,
+        "existing": "movie / film E",
+        "incoming": "movie / film"
+      },
+      {
+        "book_no": 16,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 17,
+        "existing": "G",
+        "incoming": "decorate"
+      },
+      {
+        "book_no": 16,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 18,
+        "existing": "B",
+        "incoming": "Wednesdays"
+      },
+      {
+        "book_no": 16,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 19,
+        "existing": "I",
+        "incoming": "Fradstone"
+      },
+      {
+        "book_no": 16,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 20,
+        "existing": "A 39° opportunity",
+        "incoming": "parking"
+      },
+      {
+        "book_no": 16,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 21,
+        "existing": "IN EITHER ORDER",
+        "incoming": "IN EITHER ORDER C E"
+      },
+      {
+        "book_no": 16,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 22,
+        "existing": "IN EITHER ORDER",
+        "incoming": "IN EITHER ORDER C E"
+      },
+      {
+        "book_no": 16,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 23,
+        "existing": "IN EITHER ORDER B E",
+        "incoming": "IN EITHER ORDER B E or fF"
+      },
+      {
+        "book_no": 16,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 24,
+        "existing": "IN EITHER ORDER B E",
+        "incoming": "IN EITHER ORDER B E or fF"
+      },
+      {
+        "book_no": 16,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 4,
+        "existing": "TRUE 25826 IN EITHER ORDER",
+        "incoming": "TRUE"
+      },
+      {
+        "book_no": 16,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 5,
+        "existing": "TRUE B",
+        "incoming": "TRUE"
+      },
+      {
+        "book_no": 16,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 6,
+        "existing": "FALSE D",
+        "incoming": "FALSE"
+      },
+      {
+        "book_no": 16,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "32 E",
+        "incoming": "IN EITHER ORDER B D"
+      },
+      {
+        "book_no": 16,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 9,
+        "existing": "ten/",
+        "incoming": "ten / 10 days"
+      },
+      {
+        "book_no": 16,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 19,
+        "existing": "IN EITHER ORDER",
+        "incoming": "IN EITHER ORDER B C"
+      },
+      {
+        "book_no": 16,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 20,
+        "existing": "IN EITHER ORDER",
+        "incoming": "IN EITHER ORDER B C"
+      },
+      {
+        "book_no": 16,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 30,
+        "existing": "evaluate Wc",
+        "incoming": "evaluate"
+      },
+      {
+        "book_no": 16,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 32,
+        "existing": "therapy 13, A",
+        "incoming": "therapy"
+      },
+      {
+        "book_no": 16,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 39,
+        "existing": "obesity B",
+        "incoming": "obesity"
+      },
+      {
+        "book_no": 16,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 40,
+        "existing": "habit C",
+        "incoming": "habit"
+      },
+      {
+        "book_no": 16,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "33 C",
+        "incoming": "NO"
+      },
+      {
+        "book_no": 16,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 32,
+        "existing": "RS &",
+        "incoming": "A"
+      },
+      {
+        "book_no": 16,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 25,
+        "existing": "C",
+        "incoming": "iC"
+      },
+      {
+        "book_no": 16,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 33,
+        "existing": "equipment C",
+        "incoming": "equipment"
+      },
+      {
+        "book_no": 16,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 2,
+        "existing": "NOT GIVEN 23824 IN EITHER ORDER",
+        "incoming": "NOT GIVEN"
+      },
+      {
+        "book_no": 16,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 3,
+        "existing": "FALSE B",
+        "incoming": "FALSE"
+      },
+      {
+        "book_no": 16,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 4,
+        "existing": "TRUE c",
+        "incoming": "TRUE"
+      },
+      {
+        "book_no": 16,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 5,
+        "existing": "TRUE 25826 IN EITHER ORDER",
+        "incoming": "TRUE"
+      },
+      {
+        "book_no": 16,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 6,
+        "existing": "lightweight A",
+        "incoming": "lightweight"
+      },
+      {
+        "book_no": 16,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 7,
+        "existing": "bronze c",
+        "incoming": "bronze"
+      },
+      {
+        "book_no": 16,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 11,
+        "existing": "ae",
+        "incoming": "music"
+      },
+      {
+        "book_no": 16,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 14,
+        "existing": "D 33°4H",
+        "incoming": "D"
+      },
+      {
+        "book_no": 16,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 25,
+        "existing": "IN EITHER ORDER A E",
+        "incoming": "IN EITHER ORDER A Gc"
+      },
+      {
+        "book_no": 16,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "32 FALSE",
+        "incoming": "IN EITHER ORDER A Gc"
+      },
+      {
+        "book_no": 16,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 35,
+        "existing": "G 17, H",
+        "incoming": "G"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 2,
+        "existing": "550 B",
+        "incoming": "550"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 3,
+        "existing": "Chervil c",
+        "incoming": "Chervil"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 4,
+        "existing": "garage 23824 IN EITHER ORDER",
+        "incoming": "garage"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 5,
+        "existing": "garden B",
+        "incoming": "garden"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 6,
+        "existing": "parking ¢",
+        "incoming": "parking"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 9,
+        "existing": "monument 27D 40° March",
+        "incoming": "monument"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 18,
+        "existing": "1",
+        "incoming": "I"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 20,
+        "existing": "4",
+        "incoming": "4H"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 21,
+        "existing": "IN EITHER ORDER",
+        "incoming": "IN EITHER ORDER B C"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 22,
+        "existing": "IN EITHER ORDER",
+        "incoming": "IN EITHER ORDER B C"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 28,
+        "existing": "E",
+        "incoming": "E£E"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 38,
+        "existing": "smell 39° rats",
+        "incoming": "smell"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 2,
+        "existing": "canal 23° YES",
+        "incoming": "canal"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 4,
+        "existing": "iid",
+        "incoming": "lid"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 25,
+        "existing": "NOT GIVEN",
+        "incoming": "A"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "oo. v",
+        "incoming": "YES"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 27,
+        "existing": "ili 43 (the) harbour / harbor",
+        "incoming": "itt"
+      },
+      {
+        "book_no": 16,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 28,
+        "existing": "vi",
+        "incoming": "Ovi"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 7,
+        "existing": "evening",
+        "incoming": "avenina"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 16,
+        "existing": "B",
+        "incoming": "R"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 17,
+        "existing": "G",
+        "incoming": "evening"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 18,
+        "existing": "D",
+        "incoming": "supermarket"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 19,
+        "existing": "A",
+        "incoming": "pollution"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 20,
+        "existing": "F",
+        "incoming": "storage"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 22,
+        "existing": "8B",
+        "incoming": "B"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 31,
+        "existing": "fences A",
+        "incoming": "fences"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 32,
+        "existing": "family 14815 IN EITHER ORDER",
+        "incoming": "family"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 33,
+        "existing": "helicopters B",
+        "incoming": "helicopters"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 34,
+        "existing": "stress E",
+        "incoming": "stress"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 2,
+        "existing": "1,000 kg 22° fire",
+        "incoming": "1,000 kg"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 3,
+        "existing": "food) consumption",
+        "incoming": "(food) consumption"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 9,
+        "existing": "NOT GIVEN eading Tassage s",
+        "incoming": "NOT GIVEN"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "33 fuel",
+        "incoming": "rare"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 28,
+        "existing": "OF",
+        "incoming": "F"
+      },
+      {
+        "book_no": 18,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 30,
+        "existing": "E",
+        "incoming": "CE"
+      },
+      {
+        "book_no": 18,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 2,
+        "existing": "discount 22",
+        "incoming": "discount"
+      },
+      {
+        "book_no": 18,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 4,
+        "existing": "service B",
+        "incoming": "service"
+      },
+      {
+        "book_no": 18,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 5,
+        "existing": "English 25826 IN EITHER ORDER",
+        "incoming": "English"
+      },
+      {
+        "book_no": 18,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 6,
+        "existing": "Wivenhoe A",
+        "incoming": "Wivenhoe"
+      },
+      {
+        "book_no": 18,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 8,
+        "existing": "8 975",
+        "incoming": "9.75"
+      },
+      {
+        "book_no": 18,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 30,
+        "existing": "F 11812 IN EITHER ORDER",
+        "incoming": "F"
+      },
+      {
+        "book_no": 18,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 31,
+        "existing": "convenient E",
+        "incoming": "convenient"
+      },
+      {
+        "book_no": 18,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 32,
+        "existing": "suits 13814 IN EITHER ORDER",
+        "incoming": "suits"
+      },
+      {
+        "book_no": 18,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 33,
+        "existing": "tailor B",
+        "incoming": "tailor"
+      },
+      {
+        "book_no": 18,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 34,
+        "existing": "profession c",
+        "incoming": "profession"
+      },
+      {
+        "book_no": 18,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 36,
+        "existing": "string(s)",
+        "incoming": "_ string(s)"
+      },
+      {
+        "book_no": 18,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 39,
+        "existing": "image 19H",
+        "incoming": "image"
+      },
+      {
+        "book_no": 18,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 2,
+        "existing": "timber) posts",
+        "incoming": "(timber) posts"
+      },
+      {
+        "book_no": 18,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 10,
+        "existing": "FALSE 41 FALSE",
+        "incoming": "FALSE"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 2,
+        "existing": "relative A",
+        "incoming": "relative"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 3,
+        "existing": "socialise / socialize E",
+        "incoming": "socialise / socialize"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 4,
+        "existing": "full 23824 IN EITHER ORDER",
+        "incoming": "full"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 5,
+        "existing": "Domestic Life B",
+        "incoming": "Domestic Life"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 6,
+        "existing": "clouds D",
+        "incoming": "clouds"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 9,
+        "existing": "animal) movement",
+        "incoming": "(animal) movement"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 15,
+        "existing": "C 35° tracking",
+        "incoming": "C"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 20,
+        "existing": "A",
+        "incoming": "dark"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 21,
+        "existing": "IN EITHER ORDER",
+        "incoming": "IN EITHER ORDER A E"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 22,
+        "existing": "IN EITHER ORDER",
+        "incoming": "IN EITHER ORDER A E"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 26,
+        "existing": "E",
+        "incoming": "CE"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 31,
+        "existing": "technical 13814 IN EITHER ORDER",
+        "incoming": "technical"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 32,
+        "existing": "cheap B",
+        "incoming": "cheap"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 33,
+        "existing": "thousands D",
+        "incoming": "thousands"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 2,
+        "existing": "14 iii",
+        "incoming": "D"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 3,
+        "existing": "C",
+        "incoming": "G"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 5,
+        "existing": "architects 25° fifty /50",
+        "incoming": "architects"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 8,
+        "existing": "27 8B",
+        "incoming": "speed"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "33",
+        "incoming": "strict"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 27,
+        "existing": "8B",
+        "incoming": "B"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 28,
+        "existing": "A 13, A",
+        "incoming": "A"
+      },
+      {
+        "book_no": 18,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 34,
+        "existing": "15° viii",
+        "incoming": "E"
+      },
+      {
+        "book_no": 18,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 3,
+        "existing": "E",
+        "incoming": "CE"
+      },
+      {
+        "book_no": 18,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 4,
+        "existing": "8B",
+        "incoming": "B"
+      },
+      {
+        "book_no": 18,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 12,
+        "existing": "IN EITHER ORDER A D",
+        "incoming": "IN EITHER ORDER A D 44 R"
+      },
+      {
+        "book_no": 18,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 13,
+        "existing": "IN EITHER ORDER A D",
+        "incoming": "IN EITHER ORDER A D 44 R"
+      },
+      {
+        "book_no": 18,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 21,
+        "existing": "8B 2c¢",
+        "incoming": "B"
+      },
+      {
+        "book_no": 18,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 23,
+        "existing": "YES 48",
+        "incoming": "YES"
+      },
+      {
+        "book_no": 18,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "are",
+        "incoming": "YES"
+      },
+      {
+        "book_no": 18,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 27,
+        "existing": "YES D",
+        "incoming": "YES"
+      },
+      {
+        "book_no": 18,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 28,
+        "existing": "NOT GIVEN 12813 IN EITHER ORDER",
+        "incoming": "NOT GIVEN"
+      },
+      {
+        "book_no": 18,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 29,
+        "existing": "NO A",
+        "incoming": "NO"
+      },
+      {
+        "book_no": 18,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 30,
+        "existing": "NO D 311",
+        "incoming": "NO"
+      },
+      {
+        "book_no": 18,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 32,
+        "existing": "oF",
+        "incoming": "F"
+      },
+      {
+        "book_no": 18,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 36,
+        "existing": "E",
+        "incoming": "F£"
+      },
+      {
+        "book_no": 19,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 13,
+        "existing": "8B",
+        "incoming": "B"
+      },
+      {
+        "book_no": 19,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 15,
+        "existing": "A 33° fuel",
+        "incoming": "A"
+      },
+      {
+        "book_no": 19,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 17,
+        "existing": "C",
+        "incoming": "CG"
+      },
+      {
+        "book_no": 19,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 20,
+        "existing": "A",
+        "incoming": "leaders"
+      },
+      {
+        "book_no": 19,
+        "test_no": 1,
+        "module": "listening",
+        "question_no": 36,
+        "existing": "lamps 419 D",
+        "incoming": "lamps"
+      },
+      {
+        "book_no": 19,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 13,
+        "existing": "grips D G",
+        "incoming": "grips"
+      },
+      {
+        "book_no": 19,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 16,
+        "existing": "C A G B 20821 IN EITHER ORDER",
+        "incoming": "C"
+      },
+      {
+        "book_no": 19,
+        "test_no": 1,
+        "module": "reading",
+        "question_no": 27,
+        "existing": "OD",
+        "incoming": "D"
+      },
+      {
+        "book_no": 19,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 17,
+        "existing": "IN EITHER ORDER C E",
+        "incoming": "IN EITHER ORDER S E"
+      },
+      {
+        "book_no": 19,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 18,
+        "existing": "IN EITHER ORDER C E",
+        "incoming": "IN EITHER ORDER S E"
+      },
+      {
+        "book_no": 19,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 19,
+        "existing": "IN EITHER ORDER A B 21-29 annrantahlo canra tindoar ennroa tindar",
+        "incoming": "IN EITHER ORDER A B"
+      },
+      {
+        "book_no": 19,
+        "test_no": 2,
+        "module": "listening",
+        "question_no": 20,
+        "existing": "IN EITHER ORDER A B 21-29 annrantahlo canra tindoar ennroa tindar",
+        "incoming": "IN EITHER ORDER A B"
+      },
+      {
+        "book_no": 19,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 1,
+        "existing": "14 D 33° «YES",
+        "incoming": "piston"
+      },
+      {
+        "book_no": 19,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 6,
+        "existing": "7",
+        "incoming": "railway(s)"
+      },
+      {
+        "book_no": 19,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 8,
+        "existing": "22 Visualisation / Visualization",
+        "incoming": "NOT GIVEN"
+      },
+      {
+        "book_no": 19,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 25,
+        "existing": "IN EITHER ORDER A railway(s) sanitation E NOT GIVEN",
+        "incoming": "IN EITHER ORDER A E"
+      },
+      {
+        "book_no": 19,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "32",
+        "incoming": "IN EITHER ORDER A E"
+      },
+      {
+        "book_no": 19,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 27,
+        "existing": "4H",
+        "incoming": "H"
+      },
+      {
+        "book_no": 19,
+        "test_no": 2,
+        "module": "reading",
+        "question_no": 30,
+        "existing": "8B",
+        "incoming": "B"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 3,
+        "existing": "3.30/ three thirty /%/ half 3/ three",
+        "incoming": "3.30 / three thirty / % / half 3 / thr"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 4,
+        "existing": "Rose/ rose 244",
+        "incoming": "Rose / rose"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 8,
+        "existing": "melon 28: £",
+        "incoming": "melon"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 19,
+        "existing": "IN EITHER ORDER B C 18-27",
+        "incoming": "IN EITHER ORDER B C"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 20,
+        "existing": "IN EITHER ORDER",
+        "incoming": "IN EITHER ORDER B C"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 27,
+        "existing": "4H",
+        "incoming": "H"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 28,
+        "existing": "E£E",
+        "incoming": "CE"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 30,
+        "existing": "F 1c 31° clothing",
+        "incoming": "F"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 32,
+        "existing": "mouths 13, F",
+        "incoming": "mouths"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 36,
+        "existing": "nutrients 17818 IN EITHER ORDER",
+        "incoming": "nutrients"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 37,
+        "existing": "growth D",
+        "incoming": "growth"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 38,
+        "existing": "weight E",
+        "incoming": "weight"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 39,
+        "existing": "acid 198&",
+        "incoming": "acid"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "listening",
+        "question_no": 40,
+        "existing": "society B c",
+        "incoming": "society"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 3,
+        "existing": "14 G 34° B",
+        "incoming": "TRUE"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 16,
+        "existing": "H",
+        "incoming": "3H"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 26,
+        "existing": "33",
+        "incoming": "B"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 32,
+        "existing": "E",
+        "incoming": "EE"
+      },
+      {
+        "book_no": 19,
+        "test_no": 3,
+        "module": "reading",
+        "question_no": 37,
+        "existing": "NO 48 carbon",
+        "incoming": "NO"
+      },
+      {
+        "book_no": 19,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 32,
+        "existing": "food E",
+        "incoming": "food"
+      },
+      {
+        "book_no": 19,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 33,
+        "existing": "disease 13814 IN EITHER ORDER",
+        "incoming": "disease"
+      },
+      {
+        "book_no": 19,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 34,
+        "existing": "agriculture A",
+        "incoming": "agriculture"
+      },
+      {
+        "book_no": 19,
+        "test_no": 4,
+        "module": "listening",
+        "question_no": 35,
+        "existing": "maps D",
+        "incoming": "maps"
+      },
+      {
+        "book_no": 19,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 13,
+        "existing": "diet x paoDOMTNOg",
+        "incoming": "diet"
+      },
+      {
+        "book_no": 19,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 21,
+        "existing": "EE",
+        "incoming": "EE£"
+      },
+      {
+        "book_no": 19,
+        "test_no": 4,
+        "module": "reading",
+        "question_no": 24,
+        "existing": "Wadsle",
+        "incoming": "waste"
+      }
+    ],
+    "unmatched_items": []
+  }
+}

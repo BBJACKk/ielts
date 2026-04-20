@@ -20,10 +20,8 @@ export default function KnowledgePage() {
 
     try {
       const data = await askKnowledge(query, userId, module);
-      console.log("Knowledge API result:", data);
       setResult(data);
     } catch (err: any) {
-      console.error(err);
       setError(err?.message || "Request failed");
     } finally {
       setLoading(false);
@@ -33,8 +31,8 @@ export default function KnowledgePage() {
   return (
     <>
       <PageTitle
-        title="AI Knowledge Assistant"
-        subtitle="Ask IELTS, grammar, strategy, and personalized study questions."
+        title="Knowledge"
+        subtitle="Ask the AI coach using the app knowledge base and your learning context."
       />
 
       <SectionCard title="Ask a Question">
@@ -47,11 +45,7 @@ export default function KnowledgePage() {
             style={inputStyle}
           />
 
-          <select
-            value={module}
-            onChange={(e) => setModule(e.target.value)}
-            style={inputStyle}
-          >
+          <select value={module} onChange={(e) => setModule(e.target.value)} style={inputStyle}>
             <option value="general">General</option>
             <option value="reading">Reading</option>
             <option value="listening">Listening</option>
@@ -100,14 +94,14 @@ export default function KnowledgePage() {
 
 const inputStyle: React.CSSProperties = {
   padding: 12,
-  borderRadius: 12,
+  borderRadius: 8,
   border: "1px solid #d1d5db",
   background: "#fff",
 };
 
 const btnStyle: React.CSSProperties = {
   padding: "12px 16px",
-  borderRadius: 12,
+  borderRadius: 8,
   border: "1px solid #d1d5db",
   background: "#111827",
   color: "#fff",

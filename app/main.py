@@ -1,5 +1,3 @@
-import os
-from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -18,6 +16,8 @@ from app.routers.mistakes import router as mistakes_router
 from app.routers.knowledge import router as knowledge_router
 from app.routers.daily_plan import router as daily_plan_router
 from app.routers.llm_test import router as llm_test_router
+from app.routers.exam import router as exam_router
+from app.routers.techniques import router as techniques_router
 
 import app.models.user
 import app.models.test_record
@@ -27,6 +27,7 @@ import app.models.diagnosis_record
 import app.models.mistake_record
 import app.models.writing_record
 import app.models.daily_plan
+import app.models.exam
 if AUTO_CREATE_TABLES:
     Base.metadata.create_all(bind=engine)
 
@@ -38,14 +39,6 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-origins = os.getenv("CORS_ORIGINS", "http://localhost:3000").split(",")
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -80,3 +73,5 @@ app.include_router(mistakes_router)
 app.include_router(knowledge_router)
 app.include_router(daily_plan_router)
 app.include_router(llm_test_router)
+app.include_router(exam_router)
+app.include_router(techniques_router)

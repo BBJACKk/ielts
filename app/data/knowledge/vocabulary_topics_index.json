@@ -1,0 +1,472 @@
+{
+  "collection": "vocabulary_topics_index",
+  "source_title": "雅思词汇真经",
+  "source_id": "src_vocab_bible",
+  "language": "zh-CN/en",
+  "total_chapters": 22,
+  "structure_only": true,
+  "items": [
+    {
+      "id": "vocab_topic_01",
+      "chapter_no": 1,
+      "topic": "自然地理",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "自然地理"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_02",
+      "chapter_no": 2,
+      "topic": "植物研究",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "植物研究"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_03",
+      "chapter_no": 3,
+      "topic": "动物保护",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "动物保护"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_04",
+      "chapter_no": 4,
+      "topic": "太空探索",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "太空探索"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_05",
+      "chapter_no": 5,
+      "topic": "学校教育",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "学校教育"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_06",
+      "chapter_no": 6,
+      "topic": "科技发明",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "科技发明"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_07",
+      "chapter_no": 7,
+      "topic": "文化历史",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "文化历史"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_08",
+      "chapter_no": 8,
+      "topic": "语言演化",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "语言演化"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_09",
+      "chapter_no": 9,
+      "topic": "娱乐活动",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "娱乐活动"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_10",
+      "chapter_no": 10,
+      "topic": "物品材料",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "物品材料"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_11",
+      "chapter_no": 11,
+      "topic": "时尚潮流",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "时尚潮流"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_12",
+      "chapter_no": 12,
+      "topic": "饮食健康",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "饮食健康"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_13",
+      "chapter_no": 13,
+      "topic": "建筑场所",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "建筑场所"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_14",
+      "chapter_no": 14,
+      "topic": "交通旅行",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "交通旅行"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_15",
+      "chapter_no": 15,
+      "topic": "国家政府",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "国家政府"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_16",
+      "chapter_no": 16,
+      "topic": "社会经济",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "社会经济"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_17",
+      "chapter_no": 17,
+      "topic": "法律法规",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "法律法规"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_18",
+      "chapter_no": 18,
+      "topic": "沙场争锋",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "沙场争锋"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_19",
+      "chapter_no": 19,
+      "topic": "社会角色",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "社会角色"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_20",
+      "chapter_no": 20,
+      "topic": "行为动作",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "行为动作"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_21",
+      "chapter_no": 21,
+      "topic": "身心健康",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "身心健康"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    },
+    {
+      "id": "vocab_topic_22",
+      "chapter_no": 22,
+      "topic": "时间日期",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "主题词汇",
+        "时间日期"
+      ],
+      "suggested_fields": [
+        "word",
+        "phonetic",
+        "pos",
+        "chinese",
+        "example_en",
+        "example_zh",
+        "difficulty"
+      ]
+    }
+  ]
+}

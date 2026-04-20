@@ -12,3 +12,14 @@ _workspace/
 imports/
 output/
 *.db
+frontend-dev*.log
+tmp_answer_key_pages/
+tmp_review_pages/
+app/data/exams/answer_keys_dry*/
+app/data/exams/answer_keys_probe/
+app/data/exams/answer_keys_ocr_blocks_probe*/
+app/data/exams/rebuilt/
+app/data/exams/rebuilt_12_19/
+app/data/exams/rebuilt_12_test/
+app/data/exams/rebuilt_20_new/
+app/data/exams/rebuilt_test20/

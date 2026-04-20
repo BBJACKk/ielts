@@ -18,9 +18,12 @@ export default function DashboardPage() {
   const [diagnosis, setDiagnosis] = useState<any>(null);
   const [plan, setPlan] = useState<any>(null);
   const [history, setHistory] = useState<any>(null);
+  const [error, setError] = useState("");
+  const [generatingPlan, setGeneratingPlan] = useState(false);
 
   async function loadData() {
     if (!userId || Number.isNaN(userId)) return;
+    setError("");
 
     try {
       const [userData, diagnosisData, historyData] = await Promise.all([
@@ -33,6 +36,7 @@ export default function DashboardPage() {
       setHistory(historyData);
     } catch (e) {
       console.error(e);
+      setError("Unable to load dashboard data. Please check that the backend API is running.");
     }
 
     try {
@@ -46,20 +50,30 @@ export default function DashboardPage() {
   async function handleGeneratePlan() {
     if (!user || !userId || Number.isNaN(userId)) return;
 
-    const result = await generateStudyPlan({
-      user_id: userId,
-      duration_weeks: 4,
-      target_band: user.target_band,
-    });
-    setPlan(result.plan);
+    setGeneratingPlan(true);
+    setError("");
+
+    try {
+      const result = await generateStudyPlan({
+        user_id: userId,
+        duration_weeks: 4,
+        target_band: user.target_band,
+      });
+      setPlan(result.plan);
+    } catch (e) {
+      console.error(e);
+      setError("Unable to generate the study plan right now.");
+    } finally {
+      setGeneratingPlan(false);
+    }
   }
 
   useEffect(() => {
-    loadData();
+    void loadData();
   }, [userId]);
 
   const chartData = useMemo(() => {
-    const records = history?.records || [];
+    const records = Array.isArray(history?.records) ? history.records : [];
     return records
       .slice(0, 8)
       .reverse()
@@ -68,6 +82,9 @@ export default function DashboardPage() {
         value: Number(item.band_score || 0),
       }));
   }, [history]);
+
+  const weaknesses = normalizeList(diagnosis?.key_weaknesses);
+  const recommendedFocus = normalizeList(diagnosis?.recommended_focus);
 
   if (!userId || Number.isNaN(userId)) {
     return (
@@ -84,6 +101,8 @@ export default function DashboardPage() {
         subtitle="Diagnosis, study plan, and progress overview."
       />
 
+      {error ? <div style={errorStyle}>{error}</div> : null}
+
       <div
         style={{
           display: "grid",
@@ -96,7 +115,7 @@ export default function DashboardPage() {
         <StatCard label="Weekly Hours" value={user?.weekly_study_hours || "-"} />
         <StatCard
           label="Weakness Count"
-          value={diagnosis?.key_weaknesses?.length || 0}
+          value={weaknesses.length}
         />
       </div>
 
@@ -112,13 +131,13 @@ export default function DashboardPage() {
             <p><strong>Summary:</strong> {diagnosis.current_level_summary}</p>
             <p><strong>Weaknesses:</strong></p>
             <ul>
-              {(diagnosis.key_weaknesses || []).map((item: string, idx: number) => (
+              {weaknesses.map((item: string, idx: number) => (
                 <li key={idx}>{item}</li>
               ))}
             </ul>
             <p><strong>Recommended Focus:</strong></p>
             <ul>
-              {(diagnosis.recommended_focus || []).map((item: string, idx: number) => (
+              {recommendedFocus.map((item: string, idx: number) => (
                 <li key={idx}>{item}</li>
               ))}
             </ul>
@@ -146,8 +165,8 @@ export default function DashboardPage() {
       </SectionCard>
 
       <SectionCard title="Study Plan">
-        <button onClick={handleGeneratePlan} style={btnStyle}>
-          Generate / Refresh 4-Week Plan
+        <button onClick={handleGeneratePlan} style={btnStyle} disabled={generatingPlan}>
+          {generatingPlan ? "Generating..." : "Generate / Refresh 4-Week Plan"}
         </button>
 
         {plan ? (
@@ -170,3 +189,27 @@ const btnStyle: React.CSSProperties = {
   background: "#111827",
   color: "#fff",
 };
+
+const errorStyle: React.CSSProperties = {
+  padding: 12,
+  marginBottom: 20,
+  borderRadius: 8,
+  background: "#fee2e2",
+  color: "#991b1b",
+  border: "1px solid #fecaca",
+};
+
+function normalizeList(value: unknown): string[] {
+  if (Array.isArray(value)) {
+    return value.map((item) => String(item)).filter(Boolean);
+  }
+
+  if (typeof value === "string") {
+    return value
+      .split(/[,;\n]/)
+      .map((item) => item.trim())
+      .filter(Boolean);
+  }
+
+  return [];
+}

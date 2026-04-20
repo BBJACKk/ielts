@@ -1,0 +1,48 @@
+{
+  "sources": [
+    {
+      "title": "雅思口语示例回答1000句",
+      "collection": "speaking_examples_1000",
+      "category": "speaking",
+      "module": "speaking",
+      "filename": "speaking_examples_1000.json",
+      "chunks": 168,
+      "page_count": 173,
+      "ocr_pages": 0,
+      "pypdf_pages": 173
+    },
+    {
+      "title": "7000雅思词汇用100个句子记完",
+      "collection": "sentence_vocab_100",
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "filename": "sentence_vocab_100.json",
+      "chunks": 16,
+      "page_count": 16,
+      "ocr_pages": 0,
+      "pypdf_pages": 16
+    },
+    {
+      "title": "雅思词汇真经",
+      "collection": "vocabulary_bible",
+      "category": "vocabulary",
+      "module": "reading_writing_speaking",
+      "filename": "vocabulary_bible.json",
+      "chunks": 302,
+      "page_count": 336,
+      "ocr_pages": 336,
+      "pypdf_pages": 0
+    },
+    {
+      "title": "雅思基础语法配套课程讲义",
+      "collection": "grammar_lessons_full",
+      "category": "grammar",
+      "module": "general",
+      "filename": "grammar_lessons_full.json",
+      "chunks": 39,
+      "page_count": 44,
+      "ocr_pages": 1,
+      "pypdf_pages": 43
+    }
+  ]
+}

@@ -1,0 +1,1459 @@
+{
+  "collection": "speaking_topics_index",
+  "source_title": "雅思口语示例回答1000句",
+  "source_id": "src_speaking_1000",
+  "language": "zh-CN/en",
+  "total_topics_listed": 69,
+  "structure_only": true,
+  "items": [
+    {
+      "id": "speaking_topic_001",
+      "display_topic_no": "01",
+      "topic": "姓名",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "姓名"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_002",
+      "display_topic_no": "02",
+      "topic": "故乡",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "故乡"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_003",
+      "display_topic_no": "03",
+      "topic": "学习",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "学习"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_004",
+      "display_topic_no": "04",
+      "topic": "工作",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "工作"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_005",
+      "display_topic_no": "05",
+      "topic": "食物",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "食物"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_006",
+      "display_topic_no": "06",
+      "topic": "时间",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "时间"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_007",
+      "display_topic_no": "07",
+      "topic": "季节",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "季节"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_008",
+      "display_topic_no": "08",
+      "topic": "公园/花园",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "公园/花园"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_009",
+      "display_topic_no": "09",
+      "topic": "手机",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "手机"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_010",
+      "display_topic_no": "10",
+      "topic": "购物",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "购物"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_011",
+      "display_topic_no": "11",
+      "topic": "写作",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "写作"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_012",
+      "display_topic_no": "12",
+      "topic": "电子邮件",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "电子邮件"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_013",
+      "display_topic_no": "13",
+      "topic": "阅读",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "阅读"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_014",
+      "display_topic_no": "14",
+      "topic": "交通",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "交通"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_015",
+      "display_topic_no": "15",
+      "topic": "照相",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "照相"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_016",
+      "display_topic_no": "16",
+      "topic": "体育锻炼",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "体育锻炼"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_017",
+      "display_topic_no": "17",
+      "topic": "污染",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "污染"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_018",
+      "display_topic_no": "18",
+      "topic": "音乐",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "音乐"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_019",
+      "display_topic_no": "18B",
+      "topic": "音乐（二）",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "音乐（二）"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_020",
+      "display_topic_no": "19",
+      "topic": "旅行",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "旅行"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_021",
+      "display_topic_no": "19B",
+      "topic": "旅行（二）",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "旅行（二）"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_022",
+      "display_topic_no": "20",
+      "topic": "博物馆",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "博物馆"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_023",
+      "display_topic_no": "21",
+      "topic": "人生目标",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "人生目标"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_024",
+      "display_topic_no": "22",
+      "topic": "颜色",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "颜色"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_025",
+      "display_topic_no": "23",
+      "topic": "收藏",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "收藏"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_026",
+      "display_topic_no": "24",
+      "topic": "家庭",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "家庭"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_027",
+      "display_topic_no": "25",
+      "topic": "老人",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "老人"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_028",
+      "display_topic_no": "26",
+      "topic": "歌手",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "歌手"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_029",
+      "display_topic_no": "27",
+      "topic": "老师",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "老师"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_030",
+      "display_topic_no": "28",
+      "topic": "孩子",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "孩子"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_031",
+      "display_topic_no": "29",
+      "topic": "体育明星",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "体育明星"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_032",
+      "display_topic_no": "30",
+      "topic": "家用电器",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "家用电器"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_033",
+      "display_topic_no": "31",
+      "topic": "衣服/首饰",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "衣服/首饰"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_034",
+      "display_topic_no": "32",
+      "topic": "旧物",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "旧物"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_035",
+      "display_topic_no": "33",
+      "topic": "书信/卡片",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "书信/卡片"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_036",
+      "display_topic_no": "34",
+      "topic": "自制品",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "自制品"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_037",
+      "display_topic_no": "35",
+      "topic": "礼物",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "礼物"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_038",
+      "display_topic_no": "36",
+      "topic": "建筑",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "建筑"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_039",
+      "display_topic_no": "37",
+      "topic": "学校",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "学校"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_040",
+      "display_topic_no": "38",
+      "topic": "图书馆",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "图书馆"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_041",
+      "display_topic_no": "39",
+      "topic": "公寓/房屋",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "公寓/房屋"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_042",
+      "display_topic_no": "40",
+      "topic": "购物中心",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "购物中心"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_043",
+      "display_topic_no": "41",
+      "topic": "江河湖海",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "江河湖海"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_044",
+      "display_topic_no": "43",
+      "topic": "城市",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "城市"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_045",
+      "display_topic_no": "44",
+      "topic": "餐厅",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "餐厅"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_046",
+      "display_topic_no": "45",
+      "topic": "酒吧",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "酒吧"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_047",
+      "display_topic_no": "46",
+      "topic": "体育运动",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "体育运动"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_048",
+      "display_topic_no": "47",
+      "topic": "电影",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "电影"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_049",
+      "display_topic_no": "48",
+      "topic": "电视节目",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "电视节目"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_050",
+      "display_topic_no": "49",
+      "topic": "生日聚会",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "生日聚会"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_051",
+      "display_topic_no": "50",
+      "topic": "书",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "书"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_052",
+      "display_topic_no": "51",
+      "topic": "报纸杂志",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "报纸杂志"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_053",
+      "display_topic_no": "52",
+      "topic": "俱乐部",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "俱乐部"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_054",
+      "display_topic_no": "53",
+      "topic": "爱好",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "爱好"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_055",
+      "display_topic_no": "54",
+      "topic": "假期",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "假期"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_056",
+      "display_topic_no": "55",
+      "topic": "放松方式",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "放松方式"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_057",
+      "display_topic_no": "56",
+      "topic": "动物",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "动物"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_058",
+      "display_topic_no": "57",
+      "topic": "交通",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "交通"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_059",
+      "display_topic_no": "58",
+      "topic": "广告",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "广告"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_060",
+      "display_topic_no": "59",
+      "topic": "工作",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "工作"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_061",
+      "display_topic_no": "60",
+      "topic": "学科",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "学科"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_062",
+      "display_topic_no": "61",
+      "topic": "婚礼",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "婚礼"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_063",
+      "display_topic_no": "62",
+      "topic": "节日",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "节日"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_064",
+      "display_topic_no": "63",
+      "topic": "天气",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "天气"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_065",
+      "display_topic_no": "64",
+      "topic": "发明",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "发明"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_066",
+      "display_topic_no": "65",
+      "topic": "外语",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "外语"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_067",
+      "display_topic_no": "66",
+      "topic": "环境",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "环境"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_068",
+      "display_topic_no": "67",
+      "topic": "新闻报道",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "新闻报道"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    },
+    {
+      "id": "speaking_topic_069",
+      "display_topic_no": "68",
+      "topic": "变化",
+      "category": "speaking",
+      "module": "speaking",
+      "level": "foundation_to_intermediate",
+      "tags": [
+        "口语",
+        "Part 1/2/3",
+        "变化"
+      ],
+      "suggested_fields": [
+        "question_en",
+        "question_zh",
+        "sample_answer_en",
+        "sample_answer_zh",
+        "keywords",
+        "band_level"
+      ]
+    }
+  ]
+}

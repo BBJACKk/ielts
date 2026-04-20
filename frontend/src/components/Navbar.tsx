@@ -9,11 +9,14 @@ export default function Navbar() {
       <div style={styles.links}>
         <Link href="/">Home</Link>
         <Link href="/users">Users</Link>
+        <Link href="/exam">Question Bank</Link>
+        <Link href="/exam/practice">Practice</Link>
         <Link href="/listening">Listening</Link>
         <Link href="/reading">Reading</Link>
         <Link href="/writing">Writing</Link>
         <Link href="/speaking">Speaking</Link>
         <Link href="/knowledge">Knowledge</Link>
+        <Link href="/techniques">Techniques</Link>
       </div>
     </nav>
   );

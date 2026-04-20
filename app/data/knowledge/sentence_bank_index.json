@@ -1,0 +1,1810 @@
+{
+  "collection": "sentence_bank_index",
+  "source_title": "7000雅思词汇用100个句子记完",
+  "source_id": "src_7000_sentences",
+  "language": "zh-CN/en",
+  "total_sentences_declared": 100,
+  "structure_only": true,
+  "items": [
+    {
+      "id": "sentence_001",
+      "sentence_no": 1,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_002",
+      "sentence_no": 2,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_003",
+      "sentence_no": 3,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_004",
+      "sentence_no": 4,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_005",
+      "sentence_no": 5,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_006",
+      "sentence_no": 6,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_007",
+      "sentence_no": 7,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_008",
+      "sentence_no": 8,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_009",
+      "sentence_no": 9,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_010",
+      "sentence_no": 10,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_011",
+      "sentence_no": 11,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_012",
+      "sentence_no": 12,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_013",
+      "sentence_no": 13,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_014",
+      "sentence_no": 14,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_015",
+      "sentence_no": 15,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_016",
+      "sentence_no": 16,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_017",
+      "sentence_no": 17,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_018",
+      "sentence_no": 18,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_019",
+      "sentence_no": 19,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_020",
+      "sentence_no": 20,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_021",
+      "sentence_no": 21,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_022",
+      "sentence_no": 22,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_023",
+      "sentence_no": 23,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_024",
+      "sentence_no": 24,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_025",
+      "sentence_no": 25,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_026",
+      "sentence_no": 26,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_027",
+      "sentence_no": 27,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_028",
+      "sentence_no": 28,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_029",
+      "sentence_no": 29,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_030",
+      "sentence_no": 30,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_031",
+      "sentence_no": 31,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_032",
+      "sentence_no": 32,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_033",
+      "sentence_no": 33,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_034",
+      "sentence_no": 34,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_035",
+      "sentence_no": 35,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_036",
+      "sentence_no": 36,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_037",
+      "sentence_no": 37,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_038",
+      "sentence_no": 38,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_039",
+      "sentence_no": 39,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_040",
+      "sentence_no": 40,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_041",
+      "sentence_no": 41,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_042",
+      "sentence_no": 42,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_043",
+      "sentence_no": 43,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_044",
+      "sentence_no": 44,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_045",
+      "sentence_no": 45,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_046",
+      "sentence_no": 46,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_047",
+      "sentence_no": 47,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_048",
+      "sentence_no": 48,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_049",
+      "sentence_no": 49,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_050",
+      "sentence_no": 50,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_051",
+      "sentence_no": 51,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_052",
+      "sentence_no": 52,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_053",
+      "sentence_no": 53,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_054",
+      "sentence_no": 54,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_055",
+      "sentence_no": 55,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_056",
+      "sentence_no": 56,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_057",
+      "sentence_no": 57,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_058",
+      "sentence_no": 58,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_059",
+      "sentence_no": 59,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_060",
+      "sentence_no": 60,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_061",
+      "sentence_no": 61,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_062",
+      "sentence_no": 62,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_063",
+      "sentence_no": 63,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_064",
+      "sentence_no": 64,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_065",
+      "sentence_no": 65,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_066",
+      "sentence_no": 66,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_067",
+      "sentence_no": 67,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_068",
+      "sentence_no": 68,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_069",
+      "sentence_no": 69,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_070",
+      "sentence_no": 70,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_071",
+      "sentence_no": 71,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_072",
+      "sentence_no": 72,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_073",
+      "sentence_no": 73,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_074",
+      "sentence_no": 74,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_075",
+      "sentence_no": 75,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_076",
+      "sentence_no": 76,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_077",
+      "sentence_no": 77,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_078",
+      "sentence_no": 78,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_079",
+      "sentence_no": 79,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_080",
+      "sentence_no": 80,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_081",
+      "sentence_no": 81,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_082",
+      "sentence_no": 82,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_083",
+      "sentence_no": 83,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_084",
+      "sentence_no": 84,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_085",
+      "sentence_no": 85,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_086",
+      "sentence_no": 86,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_087",
+      "sentence_no": 87,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_088",
+      "sentence_no": 88,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_089",
+      "sentence_no": 89,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_090",
+      "sentence_no": 90,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_091",
+      "sentence_no": 91,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_092",
+      "sentence_no": 92,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_093",
+      "sentence_no": 93,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_094",
+      "sentence_no": 94,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_095",
+      "sentence_no": 95,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_096",
+      "sentence_no": 96,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_097",
+      "sentence_no": 97,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_098",
+      "sentence_no": 98,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_099",
+      "sentence_no": 99,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    },
+    {
+      "id": "sentence_100",
+      "sentence_no": 100,
+      "category": "sentence_vocab",
+      "module": "reading_writing",
+      "level": "intermediate_to_advanced",
+      "tags": [
+        "句子背词",
+        "长难句",
+        "学术表达"
+      ],
+      "suggested_fields": [
+        "english",
+        "chinese",
+        "keywords",
+        "notes"
+      ]
+    }
+  ]
+}
