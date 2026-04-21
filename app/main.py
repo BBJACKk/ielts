@@ -1,5 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy.exc import SQLAlchemyError
 
 from app.config import APP_NAME, APP_VERSION, CORS_ORIGINS, AUTO_CREATE_TABLES
 from app.database import Base, engine
@@ -29,7 +30,10 @@ import app.models.writing_record
 import app.models.daily_plan
 import app.models.exam
 if AUTO_CREATE_TABLES:
-    Base.metadata.create_all(bind=engine)
+    try:
+        Base.metadata.create_all(bind=engine)
+    except SQLAlchemyError as exc:
+        print(f"Warning: database table auto-create failed: {exc}", flush=True)
 
 app = FastAPI(
     title=APP_NAME,

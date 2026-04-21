@@ -20,7 +20,7 @@ KNOWLEDGE_DIR.mkdir(parents=True, exist_ok=True)
 DB_PATH = BASE_DIR / "ielts_ai_coach.db"
 DATABASE_URL = os.getenv("DATABASE_URL")
 
-AUTO_CREATE_TABLES = os.getenv("AUTO_CREATE_TABLES", "true").lower() == "true"
+AUTO_CREATE_TABLES = os.getenv("AUTO_CREATE_TABLES", "false").lower() == "true"
 
 CORS_ORIGINS = [
     "http://localhost:3000",
