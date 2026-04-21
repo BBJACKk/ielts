@@ -30,6 +30,10 @@ CORS_ORIGINS = [
     "http://localhost:3002",
     "http://127.0.0.1:3002",
 ]
+CORS_ORIGIN_REGEX = os.getenv(
+    "CORS_ORIGIN_REGEX",
+    r"https://.*\.vercel\.app|http://(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+):\d+",
+)
 
 LLM_PROVIDER = os.getenv("LLM_PROVIDER", "zhipu")
 
