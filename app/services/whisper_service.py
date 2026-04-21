@@ -1,14 +1,15 @@
 import os
-
-from faster_whisper import WhisperModel
-
-
-_model: WhisperModel | None = None
+from typing import Any
 
 
-def get_model() -> WhisperModel:
+_model: Any | None = None
+
+
+def get_model() -> Any:
     global _model
     if _model is None:
+        from faster_whisper import WhisperModel
+
         _model = WhisperModel(
             os.getenv("WHISPER_MODEL", "base"),
             device=os.getenv("WHISPER_DEVICE", "cpu"),
