@@ -1,5 +1,8 @@
-import io
 from pathlib import Path
+
+from app.config import DATA_DIR
+
+TECHNIQUE_PDF_DIR = DATA_DIR / "techniques"
 
 TECHNIQUE_PDFS = [
     {
@@ -8,7 +11,7 @@ TECHNIQUE_PDFS = [
         "download_name": "speaking_examples_1000.pdf",
         "category": "Speaking",
         "description": "\u53e3\u8bed\u793a\u4f8b\u56de\u7b54\u7d20\u6750\uff0c\u53ef\u76f4\u63a5\u7ffb\u9605\u548c\u4eff\u5199\u3002",
-        "path": Path.home() / "Desktop" / "IELTS" / "\u96c5\u601d\u53e3\u8bed\u793a\u4f8b\u56de\u7b541000\u53e5.pdf",
+        "path": TECHNIQUE_PDF_DIR / "speaking_examples_1000.pdf",
     },
     {
         "id": "sentence_vocab_100",
@@ -16,7 +19,7 @@ TECHNIQUE_PDFS = [
         "download_name": "sentence_vocab_100.pdf",
         "category": "Vocabulary",
         "description": "\u7528\u53e5\u5b50\u8bb0\u8bcd\u6c47\uff0c\u9002\u5408\u9605\u8bfb\u3001\u5199\u4f5c\u548c\u53e3\u8bed\u79ef\u7d2f\u3002",
-        "path": Path.home() / "Desktop" / "IELTS" / "7000\u96c5\u601d\u8bcd\u6c47\u7528100\u4e2a\u53e5\u5b50\u8bb0\u5b8c.pdf",
+        "path": TECHNIQUE_PDF_DIR / "sentence_vocab_100.pdf",
     },
     {
         "id": "vocabulary_bible",
@@ -24,7 +27,7 @@ TECHNIQUE_PDFS = [
         "download_name": "vocabulary_bible.pdf",
         "category": "Vocabulary",
         "description": "\u96c5\u601d\u6838\u5fc3\u8bcd\u6c47\u8d44\u6599\u3002",
-        "path": Path.home() / "Desktop" / "IELTS" / "\u96c5\u601d\u8bcd\u6c47\u771f\u7ecf.pdf",
+        "path": TECHNIQUE_PDF_DIR / "vocabulary_bible.pdf",
     },
     {
         "id": "grammar_lessons_full",
@@ -32,7 +35,7 @@ TECHNIQUE_PDFS = [
         "download_name": "grammar_lessons_full.pdf",
         "category": "Grammar",
         "description": "\u8bed\u6cd5\u8bfe\u7a0b\u8bb2\u4e49\uff0c\u53ef\u4f5c\u4e3a\u57fa\u7840\u8bed\u6cd5\u590d\u4e60\u8d44\u6599\u3002",
-        "path": Path.home() / "Desktop" / "IELTS" / "\u96c5\u601d\u57fa\u7840\u8bed\u6cd5\u914d\u5957\u8bfe\u7a0b\u8bb2\u4e49.pdf",
+        "path": TECHNIQUE_PDF_DIR / "grammar_lessons_full.pdf",
     },
 ]
 
