@@ -1,8 +1,6 @@
 import io
 from pathlib import Path
 
-import fitz
-
 TECHNIQUE_PDFS = [
     {
         "id": "speaking_examples_1000",
@@ -49,6 +47,8 @@ def get_technique_item(source_id: str) -> dict | None:
 def get_page_count(path: Path) -> int:
     if not path.exists():
         return 0
+    import fitz
+
     with fitz.open(path) as doc:
         return len(doc)
 
@@ -90,6 +90,8 @@ def render_technique_page(source_id: str, page_no: int, zoom: float = 1.7) -> by
     path = item["path"]
     if not path.exists() or page_no < 1:
         return None
+    import fitz
+
     with fitz.open(path) as doc:
         if page_no > len(doc):
             return None
