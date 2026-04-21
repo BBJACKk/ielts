@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Query, Depends
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.database import get_db
@@ -24,28 +25,31 @@ def ask_knowledge(
     user_context = {}
 
     if user_id is not None:
-        user = db.query(User).filter(User.id == user_id).first()
-        if user:
-            user_context["target_band"] = user.target_band
-            user_context["weekly_study_hours"] = user.weekly_study_hours
+        try:
+            user = db.query(User).filter(User.id == user_id).first()
+            if user:
+                user_context["target_band"] = user.target_band
+                user_context["weekly_study_hours"] = user.weekly_study_hours
 
-        mistakes = (
-            db.query(MistakeRecord)
-            .filter(MistakeRecord.user_id == user_id)
-            .order_by(MistakeRecord.id.desc())
-            .limit(5)
-            .all()
-        )
+            mistakes = (
+                db.query(MistakeRecord)
+                .filter(MistakeRecord.user_id == user_id)
+                .order_by(MistakeRecord.id.desc())
+                .limit(5)
+                .all()
+            )
 
-        if mistakes:
-            user_context["recent_mistakes"] = [
-                {
-                    "module_type": m.module_type,
-                    "mistake_type": m.mistake_type,
-                    "content": m.content
-                }
-                for m in mistakes
-            ]
+            if mistakes:
+                user_context["recent_mistakes"] = [
+                    {
+                        "module_type": m.module_type,
+                        "mistake_type": m.mistake_type,
+                        "content": m.content
+                    }
+                    for m in mistakes
+                ]
+        except SQLAlchemyError:
+            user_context["profile_status"] = "unavailable"
 
     if module:
         user_context["requested_module"] = module
