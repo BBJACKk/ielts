@@ -1,5 +1,11 @@
 from zai import ZhipuAiClient
-from app.config import LLM_PROVIDER, ZHIPU_API_KEY, ZHIPU_MODEL
+from app.config import (
+    LLM_MAX_RETRIES,
+    LLM_PROVIDER,
+    LLM_TIMEOUT_SECONDS,
+    ZHIPU_API_KEY,
+    ZHIPU_MODEL,
+)
 
 
 def generate_with_local_llm(prompt: str, enable_thinking: bool = False) -> str:
@@ -9,7 +15,11 @@ def generate_with_local_llm(prompt: str, enable_thinking: bool = False) -> str:
     if not ZHIPU_API_KEY:
         raise ValueError("ZHIPU_API_KEY is not set.")
 
-    client = ZhipuAiClient(api_key=ZHIPU_API_KEY)
+    client = ZhipuAiClient(
+        api_key=ZHIPU_API_KEY,
+        timeout=LLM_TIMEOUT_SECONDS,
+        max_retries=LLM_MAX_RETRIES,
+    )
 
     kwargs = {
         "model": ZHIPU_MODEL,
@@ -17,6 +27,7 @@ def generate_with_local_llm(prompt: str, enable_thinking: bool = False) -> str:
             {"role": "user", "content": prompt}
         ],
         "temperature": 0.2,
+        "timeout": LLM_TIMEOUT_SECONDS,
     }
 
     if enable_thinking:

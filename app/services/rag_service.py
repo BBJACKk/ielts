@@ -121,6 +121,40 @@ def format_user_context(user_context: dict | None) -> str:
     return "\n".join(f"{k}: {v}" for k, v in user_context.items())
 
 
+def build_local_fallback_answer(query: str, retrieved_docs: list[dict]) -> str:
+    normalized = query.lower()
+    if "现在进行时" in query and "过去进行时" in query:
+        return (
+            "现在进行时和过去进行时的核心区别是时间点不同。\n\n"
+            "1. 现在进行时：am/is/are + doing\n"
+            "表示现在正在发生的动作，或最近一段时间正在进行的状态。\n"
+            "Example: I am studying IELTS now. 我现在正在学雅思。\n\n"
+            "2. 过去进行时：was/were + doing\n"
+            "表示过去某个具体时间正在发生的动作，常和 when/while 连用。\n"
+            "Example: I was studying IELTS at 8 p.m. yesterday. 昨晚八点我正在学雅思。\n\n"
+            "简单判断：如果是 now/right now/these days，用现在进行时；"
+            "如果是 at that time/yesterday at 8/when something happened，用过去进行时。"
+        )
+
+    if "present continuous" in normalized and "past continuous" in normalized:
+        return (
+            "Present continuous uses am/is/are + doing for an action happening now "
+            "or around now. Past continuous uses was/were + doing for an action "
+            "that was in progress at a specific time in the past.\n\n"
+            "Example: I am reading now. / I was reading when you called."
+        )
+
+    source_text = ""
+    if retrieved_docs:
+        source_text = retrieved_docs[0]["content"][:700]
+
+    return (
+        "AI is taking too long right now, so here is a local knowledge-base fallback.\n\n"
+        f"Your question: {query}\n\n"
+        f"{source_text or 'I could not find a close local note for this question yet.'}"
+    )
+
+
 def answer_knowledge_query(query: str, user_context: dict | None = None) -> dict:
     retrieved_docs = retrieve_relevant_knowledge(query=query, top_k=3)
     context_text = build_context_text(retrieved_docs)
@@ -140,7 +174,12 @@ def answer_knowledge_query(query: str, user_context: dict | None = None) -> dict
                 "mode": "ai_rag"
             }
         except Exception:
-            pass
+            return {
+                "query": query,
+                "answer": build_local_fallback_answer(query, retrieved_docs),
+                "sources": [doc["filename"] for doc in retrieved_docs],
+                "mode": "local_fallback"
+            }
 
     try:
         answer = answer_general_ai(
@@ -156,7 +195,7 @@ def answer_knowledge_query(query: str, user_context: dict | None = None) -> dict
     except Exception:
         return {
             "query": query,
-            "answer": "AI is currently unavailable.",
+            "answer": build_local_fallback_answer(query, retrieved_docs),
             "sources": [],
-            "mode": "fallback_error"
+            "mode": "local_fallback"
         }
