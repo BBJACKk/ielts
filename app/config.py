@@ -35,5 +35,8 @@ LLM_PROVIDER = os.getenv("LLM_PROVIDER", "zhipu")
 
 ZHIPU_API_KEY = os.getenv("ZHIPU_API_KEY", "")
 ZHIPU_MODEL = os.getenv("ZHIPU_MODEL", "glm-5.1")
-LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS", "15"))
+LLM_TIMEOUT_SECONDS = float(os.getenv("LLM_TIMEOUT_SECONDS", "180"))
 LLM_MAX_RETRIES = int(os.getenv("LLM_MAX_RETRIES", "0"))
+ENABLE_KNOWLEDGE_PROFILE_CONTEXT = (
+    os.getenv("ENABLE_KNOWLEDGE_PROFILE_CONTEXT", "false").lower() == "true"
+)

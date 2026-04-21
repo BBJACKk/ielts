@@ -2,6 +2,7 @@ from fastapi import APIRouter, Query, Depends
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from app.config import ENABLE_KNOWLEDGE_PROFILE_CONTEXT
 from app.database import get_db
 from app.models.user import User
 from app.models.mistake_record import MistakeRecord
@@ -24,7 +25,7 @@ def ask_knowledge(
 ):
     user_context = {}
 
-    if user_id is not None:
+    if user_id is not None and ENABLE_KNOWLEDGE_PROFILE_CONTEXT:
         try:
             user = db.query(User).filter(User.id == user_id).first()
             if user:

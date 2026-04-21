@@ -13,6 +13,7 @@ imports/
 output/
 *.db
 frontend-dev*.log
+backend-*.log
 tmp_answer_key_pages/
 tmp_review_pages/
 app/data/exams/answer_keys_dry*/
