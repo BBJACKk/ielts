@@ -17,6 +17,76 @@ import {
 
 const pageSize = 25;
 
+function splitQuestionText(text: string) {
+  const lines = text
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  const title = lines[0]?.match(/^Questions?\s+\d+/i) ? lines[0] : "";
+  const rest = title ? lines.slice(1) : lines;
+  const instructionLines: string[] = [];
+  const bodyLines: string[] = [];
+  const instructionPattern =
+    /^(Complete|Choose|Write|Label|Look|Listen|Do|Which|Match|NO MORE|ONE WORD|TWO WORDS|THREE WORDS)/i;
+
+  for (const line of rest) {
+    if (bodyLines.length === 0 && instructionLines.length < 4 && instructionPattern.test(line)) {
+      instructionLines.push(line);
+      continue;
+    }
+    bodyLines.push(line);
+  }
+
+  return { title, instructions: instructionLines, body: bodyLines };
+}
+
+function questionSummary(question: ExamQuestion) {
+  const { title, body } = splitQuestionText(question.question_text);
+  return body[0] || title || "Untitled question";
+}
+
+function ExamPaperText({ text }: { text: string }) {
+  const { title, instructions, body } = splitQuestionText(text);
+
+  return (
+    <div style={styles.paper}>
+      {title ? <div style={styles.paperTitle}>{title}</div> : null}
+      {instructions.length ? (
+        <div style={styles.paperInstruction}>
+          {instructions.map((line) => (
+            <div key={line}>{line}</div>
+          ))}
+        </div>
+      ) : null}
+      <div style={styles.paperBody}>
+        {body.map((line, index) => {
+          const isBullet = /^([•-])\s+/.test(line);
+          const isHeading =
+            !isBullet &&
+            line.length <= 70 &&
+            !/\d/.test(line.slice(0, 12)) &&
+            !/[.!?]$/.test(line);
+
+          return (
+            <div
+              key={`${line}-${index}`}
+              style={{
+                ...styles.paperLine,
+                ...(isBullet ? styles.paperBullet : null),
+                ...(isHeading ? styles.paperHeading : null),
+              }}
+            >
+              {line}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function ExamPage() {
   const [sets, setSets] = useState<ExamSetSummary[]>([]);
   const [types, setTypes] = useState<ExamQuestionTypeSummary[]>([]);
@@ -413,9 +483,7 @@ export default function ExamPage() {
                   </strong>
                   <span>{question.module}</span>
                 </div>
-                <div style={styles.questionText}>
-                  {question.question_text.split("\n")[0] || "Untitled question"}
-                </div>
+                <div style={styles.questionText}>{questionSummary(question)}</div>
                 <div style={styles.badges}>
                   <span style={styles.badge}>
                     {(question.question_type || "unknown").replaceAll("_", " ")}
@@ -451,7 +519,7 @@ export default function ExamPage() {
                 <div style={styles.instruction}>{selectedQuestion.instruction}</div>
               ) : null}
 
-              <pre style={styles.pre}>{selectedQuestion.question_text}</pre>
+              <ExamPaperText text={selectedQuestion.question_text} />
 
               <div style={styles.answerBox}>
                 <strong>Answer</strong>
@@ -646,6 +714,45 @@ const styles: Record<string, React.CSSProperties> = {
     wordBreak: "break-word",
     lineHeight: 1.6,
     fontFamily: "Arial, Helvetica, sans-serif",
+  },
+  paper: {
+    display: "grid",
+    gap: 14,
+    padding: 18,
+    borderRadius: 8,
+    border: "1px solid #e5e7eb",
+    background: "#ffffff",
+    color: "#111827",
+  },
+  paperTitle: {
+    fontSize: 18,
+    fontWeight: 800,
+    letterSpacing: 0,
+  },
+  paperInstruction: {
+    display: "grid",
+    gap: 4,
+    padding: 12,
+    borderLeft: "4px solid #111827",
+    background: "#f8fafc",
+    lineHeight: 1.55,
+    fontWeight: 600,
+  },
+  paperBody: {
+    display: "grid",
+    gap: 7,
+    lineHeight: 1.65,
+  },
+  paperLine: {
+    whiteSpace: "pre-wrap",
+    wordBreak: "break-word",
+  },
+  paperBullet: {
+    paddingLeft: 16,
+  },
+  paperHeading: {
+    marginTop: 8,
+    fontWeight: 800,
   },
   answerBox: {
     display: "grid",

@@ -50,6 +50,7 @@ def infer_track_from_name(book_no: int, path: Path) -> tuple[int, int] | None:
     patterns = [
         rf"c{book_no}\s*t\s*(\d+)\s*s\s*(\d+)",
         rf"ielts{book_no}[_-]?test\s*(\d+)[_-]?audio\s*(\d+)",
+        rf"ielts{book_no}[-_\s]?test\s*(\d+)[-_\s]?section\s*(\d+)",
         rf"elt_ielts{book_no}_t(\d+)_audio(\d+)",
         rf"\b{book_no}-(\d+)-(\d+)\b",
         r"\bt\s*(\d+)\s*p\s*(\d+)\b",
