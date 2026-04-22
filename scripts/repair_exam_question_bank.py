@@ -125,7 +125,7 @@ def main() -> None:
     Base.metadata.create_all(bind=engine, tables=[ExamQuestion.__table__])
     SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
-    stats = {"renumbered_book12": 0, "removed_book19_test7": 0, "inserted_placeholders": 0}
+    stats = {"renumbered_book12": 0, "removed_unexpected_tests": 0, "inserted_placeholders": 0}
     with SessionLocal() as session:
         book12_rows = session.execute(select(ExamQuestion).where(ExamQuestion.book_no == 12)).scalars().all()
         for row in book12_rows:
@@ -133,12 +133,12 @@ def main() -> None:
                 row.test_no -= 4
                 stats["renumbered_book12"] += 1
 
-        book19_test7_rows = session.execute(
-            select(ExamQuestion).where(ExamQuestion.book_no == 19, ExamQuestion.test_no == 7)
+        unexpected_test_rows = session.execute(
+            select(ExamQuestion).where(ExamQuestion.test_no > 4)
         ).scalars().all()
-        for row in book19_test7_rows:
+        for row in unexpected_test_rows:
             session.delete(row)
-            stats["removed_book19_test7"] += 1
+            stats["removed_unexpected_tests"] += 1
         session.flush()
 
         for row in session.execute(select(ExamQuestion).where(ExamQuestion.module == "reading")).scalars():

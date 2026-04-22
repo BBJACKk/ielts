@@ -1,7 +1,26 @@
 import re
+import os
 from pathlib import Path
 
-AUDIO_ROOT = Path.home() / "Desktop" / "IELTS" / "Audio"
+from app.config import DATA_DIR
+
+BUNDLED_AUDIO_ROOT = DATA_DIR / "audio"
+DESKTOP_AUDIO_ROOT = Path.home() / "Desktop" / "IELTS" / "Audio"
+
+
+def audio_roots() -> list[Path]:
+    env_root = os.getenv("AUDIO_ROOT")
+    roots = [Path(env_root)] if env_root else []
+    roots.extend([BUNDLED_AUDIO_ROOT, DESKTOP_AUDIO_ROOT])
+
+    seen: set[str] = set()
+    unique_roots: list[Path] = []
+    for root in roots:
+        key = str(root).lower()
+        if key not in seen:
+            seen.add(key)
+            unique_roots.append(root)
+    return unique_roots
 
 
 def public_test_no(book_no: int, raw_test_no: int) -> int:
@@ -11,14 +30,17 @@ def public_test_no(book_no: int, raw_test_no: int) -> int:
 
 
 def find_book_audio_dir(book_no: int) -> Path | None:
-    if not AUDIO_ROOT.exists():
-        return None
-    matches = [
-        path
-        for path in AUDIO_ROOT.iterdir()
-        if path.is_dir() and f"cambridge {book_no}" in path.name.lower()
-    ]
-    return matches[0] if matches else None
+    for root in audio_roots():
+        if not root.exists():
+            continue
+        matches = [
+            path
+            for path in root.iterdir()
+            if path.is_dir() and f"cambridge {book_no}" in path.name.lower()
+        ]
+        if matches:
+            return matches[0]
+    return None
 
 
 def infer_track_from_name(book_no: int, path: Path) -> tuple[int, int] | None:

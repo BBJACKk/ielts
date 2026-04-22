@@ -16,6 +16,7 @@ from sqlalchemy.orm import sessionmaker
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_BOOK_SOURCE = Path.home() / "Desktop" / "IELTS" / "Book"
 DEFAULT_CAMBRIDGE13_PDF = Path.home() / "Desktop" / "IELTS-Cambridge-13.pdf"
+DEFAULT_PDF_SOURCE = Path.home() / "Desktop"
 DEFAULT_DATABASE_URL = f"sqlite:///{(ROOT / 'ielts_ai_coach.db').as_posix()}"
 
 
@@ -25,6 +26,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--book-source", type=Path, default=DEFAULT_BOOK_SOURCE)
     parser.add_argument("--cambridge13-pdf", type=Path, default=DEFAULT_CAMBRIDGE13_PDF)
+    parser.add_argument(
+        "--pdf-source",
+        type=Path,
+        default=DEFAULT_PDF_SOURCE,
+        help="Folder containing Cambridge-IELTS-*.pdf files.",
+    )
     parser.add_argument("--database-url", default=DEFAULT_DATABASE_URL)
     parser.add_argument(
         "--output",
@@ -39,7 +46,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--books",
-        default="12,13,14,15,16,17,18,19",
+        default="12,13,14,15,16,17,18,19,20",
         help="Comma-separated Cambridge book numbers to process.",
     )
     return parser.parse_args()
@@ -57,6 +64,16 @@ def main_pdf_bytes_from_zip(path: Path) -> bytes:
         if not pdfs:
             raise FileNotFoundError(f"No PDF found in {path}")
         return archive.read(pdfs[0])
+
+
+def direct_pdf_path(pdf_source: Path, book_no: int) -> Path | None:
+    candidates = [
+        pdf_source / f"Cambridge-IELTS-{book_no}.pdf",
+        pdf_source / f"Cambridge IELTS {book_no}.pdf",
+        pdf_source / f"Cambridge {book_no}.pdf",
+        pdf_source / f"IELTS-Cambridge-{book_no}.pdf",
+    ]
+    return next((path for path in candidates if path.exists()), None)
 
 
 def clean_ocr_text(text: str) -> str:
@@ -352,7 +369,11 @@ def extract_all_answers(args: argparse.Namespace) -> tuple[dict[tuple[int, int, 
         if item.strip()
     ]
     for book_no in selected_books:
-        if book_no == 13 and args.cambridge13_pdf.exists():
+        pdf_path = direct_pdf_path(args.pdf_source, book_no)
+        if pdf_path is not None:
+            pdf_bytes = pdf_path.read_bytes()
+            source = str(pdf_path)
+        elif book_no == 13 and args.cambridge13_pdf.exists():
             pdf_bytes = args.cambridge13_pdf.read_bytes()
             source = str(args.cambridge13_pdf)
         else:

@@ -1,9 +1,11 @@
+import hashlib
 import json
+import os
 import threading
 from functools import lru_cache
 from pathlib import Path
 
-from sqlalchemy import case, func
+from sqlalchemy import case, func, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
@@ -12,6 +14,8 @@ from app.database import Base
 from app.models.exam import ExamQuestion
 
 EXAM_QUESTIONS_SOURCE = DATA_DIR / "exams" / "rebuilt_final" / "cambridge12_20_questions.json"
+EXAM_SEED_METADATA_KEY = "exam_questions_seed_sha256"
+AUTO_REFRESH_EXAM_SEED = os.getenv("AUTO_REFRESH_EXAM_SEED", "true").lower() == "true"
 _seed_lock = threading.Lock()
 
 
@@ -31,6 +35,10 @@ def _load_seed_rows(source: Path = EXAM_QUESTIONS_SOURCE) -> list[dict]:
     return payload
 
 
+def _seed_source_hash(source: Path = EXAM_QUESTIONS_SOURCE) -> str:
+    return hashlib.sha256(source.read_bytes()).hexdigest()
+
+
 def _row_to_question(row: dict) -> ExamQuestion:
     answer = _as_text(row.get("answer"))
     return ExamQuestion(
@@ -47,6 +55,34 @@ def _row_to_question(row: dict) -> ExamQuestion:
         has_answer=bool(answer),
         source_page=row.get("source_page"),
         source_file=_as_text(row.get("source_file")),
+    )
+
+
+def _ensure_metadata_table(db: Session) -> None:
+    db.execute(
+        text(
+            "CREATE TABLE IF NOT EXISTS app_metadata ("
+            "key VARCHAR(120) PRIMARY KEY, "
+            "value TEXT NOT NULL"
+            ")"
+        )
+    )
+
+
+def _metadata_value(db: Session, key: str) -> str | None:
+    return db.execute(
+        text("SELECT value FROM app_metadata WHERE key = :key"),
+        {"key": key},
+    ).scalar_one_or_none()
+
+
+def _set_metadata_value(db: Session, key: str, value: str) -> None:
+    db.execute(
+        text(
+            "INSERT INTO app_metadata (key, value) VALUES (:key, :value) "
+            "ON CONFLICT (key) DO UPDATE SET value = excluded.value"
+        ),
+        {"key": key, "value": value},
     )
 
 
@@ -73,11 +109,23 @@ def _row_to_output(row: dict, index: int) -> dict:
 def ensure_exam_questions_seeded(db: Session) -> None:
     with _seed_lock:
         Base.metadata.create_all(bind=db.get_bind(), tables=[ExamQuestion.__table__])
-        if db.query(ExamQuestion.id).first() is not None:
+        _ensure_metadata_table(db)
+
+        source_hash = _seed_source_hash()
+        current_hash = _metadata_value(db, EXAM_SEED_METADATA_KEY)
+        has_rows = db.query(ExamQuestion.id).first() is not None
+        if has_rows and current_hash == source_hash:
             return
+        if has_rows and current_hash is not None and not AUTO_REFRESH_EXAM_SEED:
+            return
+
+        if has_rows:
+            db.query(ExamQuestion).delete()
+            db.flush()
 
         rows = _load_seed_rows()
         db.add_all(_row_to_question(row) for row in rows)
+        _set_metadata_value(db, EXAM_SEED_METADATA_KEY, source_hash)
         db.commit()
 
 

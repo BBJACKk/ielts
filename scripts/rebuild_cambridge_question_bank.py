@@ -34,7 +34,12 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Rebuild the Cambridge IELTS question bank from source PDF zips."
     )
-    parser.add_argument("--source", type=Path, default=DEFAULT_SOURCE)
+    parser.add_argument(
+        "--source",
+        type=Path,
+        default=DEFAULT_SOURCE,
+        help="Folder containing Cambridge zips or Cambridge-IELTS-*.pdf files.",
+    )
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     parser.add_argument("--books", default="12-20", help="Example: 12-20 or 13,14,20")
     parser.add_argument("--ocr-dpi-scale", type=float, default=2.0)
@@ -56,22 +61,35 @@ def parse_books(value: str) -> set[int]:
     return books
 
 
-def find_book_zips(source: Path, books: set[int]) -> list[Path]:
+def find_book_sources(source: Path, books: set[int]) -> list[Path]:
+    if source.is_file():
+        book_no = book_no_from_path(source)
+        if book_no not in books:
+            raise FileNotFoundError(f"{source} does not match selected books: {sorted(books)}")
+        return [source]
+
     paths = []
     for book_no in sorted(books):
-        path = source / f"Cambridge {book_no}.zip"
-        if not path.exists():
-            path = source / f"{book_no}.zip"
-        if not path.exists():
-            raise FileNotFoundError(path)
-        paths.append(path)
+        candidates = [
+            source / f"Cambridge {book_no}.zip",
+            source / f"{book_no}.zip",
+            source / f"Cambridge-IELTS-{book_no}.pdf",
+            source / f"Cambridge IELTS {book_no}.pdf",
+            source / f"Cambridge {book_no}.pdf",
+        ]
+        match = next((path for path in candidates if path.exists()), None)
+        if match is None:
+            raise FileNotFoundError(candidates[0])
+        paths.append(match)
     return paths
 
 
 def book_no_from_path(path: Path) -> int:
-    match = re.search(r"Cambridge\s+(\d+)", str(path), re.IGNORECASE)
+    match = re.search(r"Cambridge[-_\s]*(?:IELTS[-_\s]*)?(\d+)", str(path), re.IGNORECASE)
     if not match:
         match = re.search(r"\b(\d+)\.zip\b", path.name, re.IGNORECASE)
+    if not match:
+        match = re.search(r"\b(\d+)\.pdf\b", path.name, re.IGNORECASE)
     if not match:
         raise ValueError(f"Cannot find book number in {path}")
     return int(match.group(1))
@@ -86,7 +104,10 @@ def read_pdf_from_zip(path: Path) -> tuple[str, bytes]:
         return pdf_name, archive.read(pdf_name)
 
 
-def iter_pdf_entries_from_zip(path: Path) -> list[tuple[str, bytes]]:
+def iter_pdf_entries(path: Path) -> list[tuple[str, bytes]]:
+    if path.suffix.lower() == ".pdf":
+        return [(path.name, path.read_bytes())]
+
     with zipfile.ZipFile(path) as archive:
         names = [name for name in archive.namelist() if name.lower().endswith(".pdf")]
         if not names:
@@ -110,7 +131,7 @@ def extract_page_texts(
     book_no = book_no_from_path(zip_path)
 
     pages: list[PageText] = []
-    for pdf_name, pdf_bytes in iter_pdf_entries_from_zip(zip_path):
+    for pdf_name, pdf_bytes in iter_pdf_entries(zip_path):
         pypdf_reader = PdfReader(io.BytesIO(pdf_bytes))
         fitz_doc = fitz.open(stream=pdf_bytes, filetype="pdf")
 
@@ -491,7 +512,7 @@ def main() -> None:
     rows: list[dict] = []
     suspicious: list[dict] = []
 
-    for zip_path in find_book_zips(args.source, books):
+    for zip_path in find_book_sources(args.source, books):
         print(f"Extracting {zip_path.name} ...", flush=True)
         book_pages = extract_page_texts(
             zip_path,
