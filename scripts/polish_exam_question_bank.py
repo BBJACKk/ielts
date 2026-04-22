@@ -8,6 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 FINAL_DIR = ROOT / "app" / "data" / "exams" / "rebuilt_final"
 FINAL_JSON = FINAL_DIR / "cambridge12_20_questions.json"
 LOCAL_SCAN_JSON = ROOT / "app" / "data" / "exams" / "rebuilt" / "cambridge12_20_questions.json"
+LATEST_SCAN_JSON = ROOT / "app" / "data" / "exams" / "rebuilt_latest_full" / "cambridge12_20_questions.json"
+SCAN_JSONS = (LOCAL_SCAN_JSON, LATEST_SCAN_JSON)
+NON_TASK_TYPES = {None, "", "unknown", "question_group", "reading_passage_context"}
 
 BAD_MARKERS = (
     "©",
@@ -111,11 +114,65 @@ def polish_text(text: str | None) -> str:
     return cleaned
 
 
+def normalized_scan_key(row: dict) -> tuple[int, int, str, int]:
+    book_no, test_no, module, question_no = row_key(row)
+    if book_no == 12 and test_no in {5, 6, 7, 8}:
+        test_no -= 4
+    return (book_no, test_no, module, question_no)
+
+
+def is_group_shell(text: str) -> bool:
+    return bool(re.fullmatch(r"questions?\s+\d+\s*(?:-|–|—|一|to)\s*\d+", text.strip(), flags=re.I))
+
+
+def has_task_signal(text: str) -> bool:
+    low = text.lower()
+    return bool(
+        "choose the correct letter" in low
+        or "choose the correct answer" in low
+        or "choose four answers from the box" in low
+        or "choose five answers from the box" in low
+        or "each of the following" in low and "write the correct letter" in low
+        or "complete the notes" in low
+        or "complete the table" in low
+        or "complete the summary" in low
+        or "complete the sentences" in low
+        or "which section contains" in low
+        or "which paragraph contains" in low
+        or "answer the questions below" in low
+        or "true, false, not given" in low
+        or "yes, no, not given" in low
+        or re.search(r"\bA\s+[^\n]+\nB\s+[^\n]+", text)
+    )
+
+
+def candidate_quality(row: dict) -> int:
+    text = polish_text(row.get("question_text"))
+    qtype = row.get("question_type")
+    score = min(len(text), 2200) // 4 - noise_score(text) * 4
+    if qtype not in NON_TASK_TYPES:
+        score += 500
+    if has_task_signal(text):
+        score += 350
+    if re.search(r"\bA\s+[^\n]+\nB\s+[^\n]+(?:\nC\s+[^\n]+)?", text):
+        score += 120
+    if is_group_shell(text):
+        score -= 1200
+    if qtype == "reading_passage_context":
+        score -= 200
+    return score
+
+
 def load_local_scan_rows() -> dict[tuple[int, int, str, int], dict]:
-    if not LOCAL_SCAN_JSON.exists():
-        return {}
-    rows = json.loads(LOCAL_SCAN_JSON.read_text(encoding="utf-8"))
-    return {row_key(row): row for row in rows}
+    best: dict[tuple[int, int, str, int], dict] = {}
+    for path in SCAN_JSONS:
+        if not path.exists():
+            continue
+        for row in json.loads(path.read_text(encoding="utf-8")):
+            key = normalized_scan_key(row)
+            if key not in best or candidate_quality(row) > candidate_quality(best[key]):
+                best[key] = row
+    return best
 
 
 def choose_question_text(current: dict, candidate: dict | None) -> tuple[str, bool]:
@@ -127,6 +184,19 @@ def choose_question_text(current: dict, candidate: dict | None) -> tuple[str, bo
     if not candidate_text:
         return current_text, False
 
+    current_is_weak = (
+        current.get("question_type") in {"unknown", "question_group"}
+        or is_group_shell(current_text)
+        or (len(current_text) < 120 and not has_task_signal(current_text))
+    )
+    candidate_is_useful = (
+        len(candidate_text) > len(current_text) + 40
+        and not is_group_shell(candidate_text)
+        and (has_task_signal(candidate_text) or candidate.get("question_type") not in NON_TASK_TYPES)
+    )
+
+    if candidate_is_useful and (current_is_weak or candidate_quality(candidate) > candidate_quality(current) + 80):
+        return candidate_text, True
     if noise_score(candidate_text) + 5 < noise_score(current_text):
         return candidate_text, True
     return current_text, False
@@ -142,6 +212,61 @@ def first_instruction(text: str) -> str | None:
         if line.endswith("."):
             break
     return " ".join(instruction_lines).strip() or None
+
+
+def refine_question_type(current_type: str | None, text: str) -> str | None:
+    low = text.lower()
+    if (
+        re.search(r"\bchoose\s+(?:four|five|six|seven|eight|nine)\s+answers?\s+from\s+the\s+box\b", low)
+        or ("each of the following" in low and "write the correct letter" in low and "next to" in low)
+    ):
+        return "matching"
+    if "which section contains" in low or "which paragraph contains" in low:
+        return "matching_information"
+    if "answer the questions below" in low and "no more than" in low:
+        return "short_answer"
+    if "complete each sentence with the correct ending" in low:
+        return "sentence_completion"
+    if "choose the correct heading" in low or "list of headings" in low:
+        return "matching_headings"
+    if "label the map" in low or "label the plan" in low:
+        return "map_labelling"
+    if (
+        "choose the correct letter" in low
+        or re.search(r"\bchoose\s+(?:the\s+)?correct\s+(?:answer|option)\b", low)
+        or re.search(r"\bwrite\s+the\s+correct\s+letter,\s*[a-d](?:,|\s+or|-)", low)
+    ):
+        return "multiple_choice"
+    if re.search(r"\bchoose\s+(?:two|three|four|five|six)\s+letters?\b", low) or re.search(
+        r"\bwhich\s+(?:two|three|four|five|six)\b", low
+    ):
+        return "multi_select"
+    if "complete the flow-chart" in low or "complete the flow chart" in low:
+        return "flow_chart_completion"
+    if "complete the form" in low:
+        return "form_completion"
+    if "complete the table" in low or ("events in the history" in low and re.search(r"\b\d{4}\b", text)):
+        return "table_completion"
+    if "complete the notes" in low or "complete the note" in low:
+        return "note_completion"
+    if "complete the summary" in low:
+        return "summary_completion"
+    if "complete the sentences" in low:
+        return "sentence_completion"
+    if (
+        "which are based on reading" in low
+        or re.search(r"\bquestions?\s+\d+\s*[-–—]\s*\d+,\s*which are based", low)
+        or re.search(r"\bbase\s*d\s+on\s+reading passage", low)
+        or (current_type == "unknown" and len(text) > 1000 and re.search(r"\nA\b|\sA\s", text))
+    ):
+        return "reading_passage_context"
+    if re.fullmatch(r"questions?\s+\d+\s*[-–—]\s*\d+", low, flags=re.I) or (
+        current_type == "unknown" and low.startswith("questions ") and len(text) < 100
+    ):
+        return "question_group"
+    if current_type == "unknown":
+        return current_type
+    return current_type
 
 
 def write_outputs(rows: list[dict]) -> None:
@@ -196,6 +321,7 @@ def main() -> None:
             stats["polished_rows"] += 1
         row["question_text"] = text
         row["instruction"] = first_instruction(text) or polish_text(row.get("instruction"))
+        row["question_type"] = refine_question_type(row.get("question_type"), text)
         row["has_answer"] = bool(row.get("answer"))
         if noise_score(text) >= 20:
             stats["remaining_noisy_rows"] += 1

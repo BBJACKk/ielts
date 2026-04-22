@@ -190,7 +190,7 @@ def page_kind(text: str) -> str:
         return "reading"
     if re.search(r"\b(section|part)\s+[1-4]\s+questions?\s+\d+", low):
         return "listening"
-    if re.search(r"\bquestions?\s+\d+\s*[-–—]\s*\d+", low):
+    if re.search(r"\bquestions?\s+\d{1,2}(?:\s*(?:-|–|—|and|&|to)\s*\d{1,2})?", text, flags=re.I):
         return "question"
     return "other"
 
@@ -272,23 +272,62 @@ def infer_part_or_passage(text: str, module: str | None) -> str | None:
 
 def infer_question_type(text: str) -> str:
     low = text.lower()
-    if "choose two" in low or "choose three" in low or "choose five" in low:
+    if (
+        "choose two" in low
+        or "choose three" in low
+        or "choose five" in low
+        or re.search(r"\bchoose\s+(?:two|three|four|five|six)\s+letters?\b", low)
+        or re.search(r"\bwhat\s+(?:two|three|four|five|six)\b", low)
+        or re.search(r"\bwhich\s+(?:two|three|four|five|six)\b", low)
+    ):
         return "multi_select"
-    if "choose the correct letter" in low:
+    if (
+        re.search(r"\bchoose\s+(?:four|five|six|seven|eight|nine)\s+answers?\s+from\s+the\s+box\b", low)
+        or ("each of the following" in low and "write the correct letter" in low and "next to" in low)
+    ):
+        return "matching"
+    if "label the map" in low or "label the plan" in low:
+        return "map_labelling"
+    if (
+        "choose the correct letter" in low
+        or re.search(r"\bchoose\s+(?:the\s+)?correct\s+(?:answer|option)\b", low)
+        or re.search(r"\bchoose\s+(?:one\s+)?letter\b", low)
+        or re.search(r"\bwrite\s+the\s+correct\s+letter,\s*[a-d](?:,|\s+or|-)", low)
+        or re.search(r"\bwhich\s+(?:one\s+)?(?:is|was|does|of the following)\b", low)
+    ):
         return "multiple_choice"
-    if "which paragraph contains" in low:
-        return "matching_information"
-    if "list of headings" in low or "correct heading" in low:
+    if (
+        "which are based on reading" in low
+        or re.search(r"\bquestions?\s+\d+\s*[-–—]\s*\d+,\s*which are based", low)
+        or re.search(r"\bbase\s*d\s+on\s+reading passage", low)
+        or (len(text) > 1000 and re.search(r"\nA\b|\sA\s", text))
+    ):
+        return "reading_passage_context"
+    if re.fullmatch(r"questions?\s+\d+\s*[-–—]\s*\d+", low, flags=re.I) or (
+        low.startswith("questions ") and len(text) < 100
+    ):
+        return "question_group"
+    if "choose the correct heading" in low or "list of headings" in low or "correct heading" in low:
         return "matching_headings"
+    if "which paragraph contains" in low or "which section contains" in low:
+        return "matching_information"
+    if "answer the questions below" in low and "no more than" in low:
+        return "short_answer"
+    if "complete each sentence with the correct ending" in low:
+        return "sentence_completion"
     if "do the following statements agree" in low or "true if" in low:
         return "true_false_not_given"
     if "yes if" in low and "no if" in low:
         return "yes_no_not_given"
+    if "complete the flow-chart" in low or "complete the flow chart" in low:
+        return "flow_chart_completion"
     if "label the map" in low or "plan below" in low:
         return "map_labelling"
     if "label the diagram" in low:
         return "diagram_labelling"
     if "complete the table" in low:
+        return "table_completion"
+    if re.search(r"\b\d{4}\s*\(?\d{1,2}\)?", text) and "events in the history" in low:
         return "table_completion"
     if "complete the form" in low:
         return "form_completion"
@@ -298,7 +337,15 @@ def infer_question_type(text: str) -> str:
         return "sentence_completion"
     if "complete the notes" in low or "complete the note" in low:
         return "note_completion"
-    if "match each" in low or "match the" in low or "which option" in low:
+    if "classify" in low:
+        return "classification"
+    if (
+        "match each" in low
+        or "match the" in low
+        or "which option" in low
+        or "choose the correct option" in low
+        or re.search(r"\bmatch\s+questions?\b", low)
+    ):
         return "matching"
     return "unknown"
 
@@ -404,9 +451,26 @@ def first_instruction(text: str) -> str | None:
     return " ".join(lines[: min(4, len(lines))])
 
 
+def row_quality(row: dict) -> int:
+    text = compact(row.get("question_text") or "")
+    low = text.lower()
+    score = 0
+    if row.get("question_type") and row.get("question_type") != "unknown":
+        score += 300
+    if not re.fullmatch(r"questions?\s+\d+\s*[-–—]\s*\d+", low, flags=re.I):
+        score += 120
+    if "which are based on reading passage" in low:
+        score -= 220
+    if re.search(r"\b(write|choose|complete|match|label|classify|look at|do the following)\b", low):
+        score += 160
+    if re.search(r"\b[A-H][\).]\s+\w+", text):
+        score += 80
+    score += min(len(text), 2200) // 12
+    return score
+
+
 def dedupe_rows(rows: list[dict], suspicious: list[dict]) -> list[dict]:
-    seen: set[tuple] = set()
-    deduped: list[dict] = []
+    best_by_key: dict[tuple, dict] = {}
     for row in rows:
         key = (
             row["book_no"],
@@ -414,7 +478,8 @@ def dedupe_rows(rows: list[dict], suspicious: list[dict]) -> list[dict]:
             row["module"],
             row["question_no"],
         )
-        if key in seen:
+        current = best_by_key.get(key)
+        if current is not None:
             suspicious.append(
                 {
                     "book_no": row["book_no"],
@@ -423,12 +488,14 @@ def dedupe_rows(rows: list[dict], suspicious: list[dict]) -> list[dict]:
                     "question_no": row["question_no"],
                     "reason": "duplicate_question_number",
                     "source_page": row["source_page"],
+                    "kept_source_page": current["source_page"],
                 }
             )
-            continue
-        seen.add(key)
-        deduped.append(row)
-    return deduped
+            if row_quality(row) > row_quality(current):
+                best_by_key[key] = row
+        else:
+            best_by_key[key] = row
+    return sorted(best_by_key.values(), key=lambda row: (row["book_no"], row["test_no"], row["module"], row["question_no"]))
 
 
 def write_outputs(output: Path, rows: list[dict], pages: list[PageText], suspicious: list[dict]) -> None:
