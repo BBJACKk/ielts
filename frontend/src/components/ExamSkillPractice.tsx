@@ -1,0 +1,591 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import PageTitle from "@/components/PageTitle";
+import SectionCard from "@/components/SectionCard";
+import {
+  ExamAudioTrack,
+  ExamQuestion,
+  getApiBaseUrl,
+  getExamAudioTracks,
+  getExamQuestions,
+  getRandomExamSet,
+  submitExamPractice,
+} from "@/services/exam";
+
+type ModuleType = "listening" | "reading";
+type AnswerMap = Record<number, string>;
+
+interface PracticeResult {
+  raw_score: number;
+  band_score: number;
+  total_questions: number;
+  answered_count: number;
+  correct_count: number;
+  wrong_count: number;
+  level_summary: string;
+  strengths: string[];
+  weaknesses: string[];
+  next_steps: string[];
+  daily_plan: {
+    focus_module: string;
+    summary: string;
+    tasks: string[];
+    review_tip: string;
+  };
+  ai_feedback_used?: boolean;
+  results: Array<{
+    question_id: number;
+    question_no: number;
+    question_type?: string | null;
+    user_answer: string;
+    correct_answer?: string | null;
+    correct: boolean;
+  }>;
+}
+
+export default function ExamSkillPractice({
+  module,
+  title,
+  subtitle,
+}: {
+  module: ModuleType;
+  title: string;
+  subtitle: string;
+}) {
+  const [userId, setUserId] = useState<number | null>(null);
+  const [bookNo, setBookNo] = useState<number | null>(null);
+  const [testNo, setTestNo] = useState<number | null>(null);
+  const [questions, setQuestions] = useState<ExamQuestion[]>([]);
+  const [tracks, setTracks] = useState<ExamAudioTrack[]>([]);
+  const [answers, setAnswers] = useState<AnswerMap>({});
+  const [result, setResult] = useState<PracticeResult | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  const apiBaseUrl = getApiBaseUrl();
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const fromQuery = Number(params.get("user_id") || "");
+    const fromStorage = Number(window.localStorage.getItem("ielts:userId") || "");
+    const initial = fromQuery || fromStorage || 1;
+    setUserId(initial);
+    window.localStorage.setItem("ielts:userId", String(initial));
+  }, []);
+
+  useEffect(() => {
+    if (!userId) return;
+    void loadInitialSet();
+  }, [module, userId]);
+
+  async function loadInitialSet() {
+    if (!userId) return;
+    const storageKey = setStorageKey(module, userId);
+    const saved = readSavedSet(storageKey);
+    if (saved) {
+      await loadExactSet(saved.book_no, saved.test_no);
+      return;
+    }
+    await loadRandomSet(storageKey);
+  }
+
+  async function loadExactSet(nextBookNo: number, nextTestNo: number) {
+    setLoading(true);
+    setError("");
+    setResult(null);
+    setAnswers({});
+    try {
+      const [questionData, audioData] = await Promise.all([
+        getExamQuestions({
+          module,
+          book_no: nextBookNo,
+          test_no: nextTestNo,
+          has_answer: true,
+          limit: 200,
+        }),
+        module === "listening" ? getExamAudioTracks(nextBookNo, nextTestNo) : Promise.resolve([]),
+      ]);
+      setBookNo(nextBookNo);
+      setTestNo(nextTestNo);
+      setQuestions(questionData.items);
+      setTracks(audioData);
+    } catch {
+      setError("Unable to load this practice set.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function loadRandomSet(storageKey = userId ? setStorageKey(module, userId) : "") {
+    if (!userId) return;
+    setLoading(true);
+    setError("");
+    setResult(null);
+    setAnswers({});
+    try {
+      const data = await getRandomExamSet(module);
+      setBookNo(data.set.book_no);
+      setTestNo(data.set.test_no);
+      setQuestions(data.questions);
+      setTracks(data.audio_tracks || []);
+      if (storageKey) {
+        window.localStorage.setItem(
+          storageKey,
+          JSON.stringify({ book_no: data.set.book_no, test_no: data.set.test_no }),
+        );
+      }
+    } catch {
+      setError("Unable to load a random practice set.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function updateUserId(nextUserId: number) {
+    setUserId(nextUserId);
+    window.localStorage.setItem("ielts:userId", String(nextUserId));
+  }
+
+  function setAnswer(question: ExamQuestion, value: string) {
+    setAnswers((current) => ({ ...current, [question.id]: value }));
+  }
+
+  function toggleMultiAnswer(question: ExamQuestion, value: string) {
+    setAnswers((current) => {
+      const existing = new Set((current[question.id] || "").split(/\s+/).filter(Boolean));
+      if (existing.has(value)) {
+        existing.delete(value);
+      } else {
+        existing.add(value);
+      }
+      return { ...current, [question.id]: Array.from(existing).sort().join(" ") };
+    });
+  }
+
+  async function handleSubmit() {
+    if (!userId || !bookNo || !testNo || !questions.length) return;
+    setSubmitting(true);
+    setError("");
+    try {
+      const data = await submitExamPractice({
+        user_id: userId,
+        module,
+        book_no: bookNo,
+        test_no: testNo,
+        answers: questions.map((question) => ({
+          question_id: question.id,
+          question_no: question.question_no,
+          answer: answers[question.id] || "",
+        })),
+      });
+      setResult(data);
+    } catch {
+      setError("Unable to submit this practice set. Please check the user ID and backend API.");
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  const resultByQuestionId = useMemo(() => {
+    const rows = result?.results || [];
+    return new Map(rows.map((item) => [item.question_id, item]));
+  }, [result]);
+
+  const answeredCount = useMemo(
+    () => Object.values(answers).filter((item) => item.trim()).length,
+    [answers],
+  );
+
+  return (
+    <>
+      <PageTitle title={title} subtitle={subtitle} />
+
+      {error ? <div style={styles.error}>{error}</div> : null}
+
+      <SectionCard title="Practice Set">
+        <div style={styles.toolbar}>
+          <label style={styles.field}>
+            <span style={styles.label}>User ID</span>
+            <input
+              className="input-modern"
+              type="number"
+              value={userId ?? ""}
+              min={1}
+              onChange={(event) => updateUserId(Number(event.target.value))}
+            />
+          </label>
+          <div style={styles.setInfo}>
+            <strong>{bookNo && testNo ? `Cambridge ${bookNo} Test ${testNo}` : "Loading set"}</strong>
+            <span>{answeredCount}/{questions.length || 40} answered</span>
+          </div>
+          <div style={styles.actions}>
+            <button className="secondary-btn" type="button" onClick={() => loadRandomSet()} disabled={loading}>
+              New random set
+            </button>
+            <button className="secondary-btn" type="button" onClick={() => setAnswers({})} disabled={loading}>
+              Clear
+            </button>
+            <button className="primary-btn" type="button" onClick={handleSubmit} disabled={loading || submitting}>
+              {submitting ? "AI judging..." : "Submit"}
+            </button>
+          </div>
+        </div>
+      </SectionCard>
+
+      {module === "listening" ? (
+        <SectionCard title="Audio">
+          <div style={styles.audioGrid}>
+            {tracks.length ? (
+              tracks.map((track) => (
+                <div key={`${track.test_no}-${track.part_no}-${track.file_name}`} style={styles.audioItem}>
+                  <strong>{track.label}</strong>
+                  <audio controls src={resolveApiUrl(apiBaseUrl, track.url)} style={styles.audio} />
+                </div>
+              ))
+            ) : (
+              <span style={styles.muted}>No audio matched for this set.</span>
+            )}
+          </div>
+        </SectionCard>
+      ) : null}
+
+      {result ? <ResultPanel result={result} /> : null}
+
+      {loading ? (
+        <SectionCard title="Questions">
+          <span style={styles.muted}>Loading questions...</span>
+        </SectionCard>
+      ) : null}
+
+      <div style={styles.questionList}>
+        {questions.map((question) => (
+          <QuestionCard
+            key={question.id}
+            question={question}
+            value={answers[question.id] || ""}
+            result={resultByQuestionId.get(question.id)}
+            onChange={(value) => setAnswer(question, value)}
+            onToggle={(value) => toggleMultiAnswer(question, value)}
+          />
+        ))}
+      </div>
+    </>
+  );
+}
+
+function ResultPanel({ result }: { result: PracticeResult }) {
+  return (
+    <SectionCard title="AI Diagnosis">
+      <div style={styles.summaryGrid}>
+        <Metric label="Score" value={`${result.raw_score}/${result.total_questions}`} />
+        <Metric label="Band" value={String(result.band_score)} />
+        <Metric label="Wrong" value={String(result.wrong_count)} />
+        <Metric label="AI" value={result.ai_feedback_used ? "Zhipu" : "Fallback"} />
+      </div>
+      <p style={styles.level}>{result.level_summary}</p>
+      <InsightList title="Strengths" items={result.strengths} />
+      <InsightList title="Weaknesses" items={result.weaknesses} />
+      <InsightList title="Next Steps" items={result.next_steps} />
+      <div style={styles.planBox}>
+        <strong>{result.daily_plan.summary}</strong>
+        <ul>
+          {result.daily_plan.tasks.map((task) => (
+            <li key={task}>{task}</li>
+          ))}
+        </ul>
+        <span>{result.daily_plan.review_tip}</span>
+      </div>
+    </SectionCard>
+  );
+}
+
+function Metric({ label, value }: { label: string; value: string }) {
+  return (
+    <div style={styles.metric}>
+      <span>{label}</span>
+      <strong>{value}</strong>
+    </div>
+  );
+}
+
+function InsightList({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div style={styles.insight}>
+      <strong>{title}</strong>
+      <ul>
+        {items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function QuestionCard({
+  question,
+  value,
+  result,
+  onChange,
+  onToggle,
+}: {
+  question: ExamQuestion;
+  value: string;
+  result?: PracticeResult["results"][number];
+  onChange: (value: string) => void;
+  onToggle: (value: string) => void;
+}) {
+  const choices = getChoices(question);
+  const multi = isMultiAnswer(question);
+  const selectedValues = new Set(value.split(/\s+/).filter(Boolean));
+
+  return (
+    <SectionCard title={`Q${question.question_no}`}>
+      <div style={styles.questionMeta}>
+        <span>{question.part_or_passage}</span>
+        <span>{(question.question_type || "question").replaceAll("_", " ")}</span>
+      </div>
+      <pre style={styles.questionText}>{question.question_text}</pre>
+
+      {choices.length ? (
+        <div style={styles.choiceGrid}>
+          {choices.map((choice) => {
+            const selected = multi ? selectedValues.has(choice) : value === choice;
+            return (
+              <button
+                key={choice}
+                type="button"
+                style={{
+                  ...styles.choiceButton,
+                  borderColor: selected ? "#111827" : "#d1d5db",
+                  background: selected ? "#eef2ff" : "#ffffff",
+                }}
+                onClick={() => (multi ? onToggle(choice) : onChange(choice))}
+              >
+                {choice}
+              </button>
+            );
+          })}
+        </div>
+      ) : (
+        <input
+          className="input-modern"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder="Type your answer"
+        />
+      )}
+
+      {result ? (
+        <div style={result.correct ? styles.correctBox : styles.wrongBox}>
+          <strong>{result.correct ? "Correct" : "Review"}</strong>
+          <span>Your answer: {result.user_answer || "blank"}</span>
+          <span>Answer key: {result.correct_answer || "-"}</span>
+        </div>
+      ) : null}
+    </SectionCard>
+  );
+}
+
+function setStorageKey(module: ModuleType, userId: number) {
+  return `ielts:${module}:first-random-set:${userId}`;
+}
+
+function readSavedSet(key: string) {
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (Number(parsed.book_no) && Number(parsed.test_no)) {
+      return { book_no: Number(parsed.book_no), test_no: Number(parsed.test_no) };
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function resolveApiUrl(baseUrl: string, path: string) {
+  if (baseUrl.endsWith("/") && path.startsWith("/")) {
+    return `${baseUrl.slice(0, -1)}${path}`;
+  }
+  if (!baseUrl.endsWith("/") && !path.startsWith("/")) {
+    return `${baseUrl}/${path}`;
+  }
+  return `${baseUrl}${path}`;
+}
+
+function getChoices(question: ExamQuestion) {
+  const answer = (question.answer || "").trim();
+  const text = question.question_text || "";
+  const upperAnswer = answer.toUpperCase();
+
+  if (["TRUE", "FALSE", "NOT GIVEN"].includes(upperAnswer)) {
+    return ["TRUE", "FALSE", "NOT GIVEN"];
+  }
+  if (["YES", "NO", "NOT GIVEN"].includes(upperAnswer)) {
+    return ["YES", "NO", "NOT GIVEN"];
+  }
+
+  const letters = Array.from(
+    new Set(
+      Array.from(text.matchAll(/(?:^|\n)\s*([A-I])[\)._\s]/g))
+        .map((match) => match[1])
+        .filter(Boolean),
+    ),
+  );
+  if (letters.length >= 2) {
+    return letters.sort();
+  }
+
+  const answerLetters = answer.match(/\b[A-I]\b/g);
+  if (answerLetters?.length) {
+    const highestAnswerLetter = answerLetters.sort().at(-1);
+    const maxLetter = text.match(/A[-–—]([A-I])/)?.[1] || highestAnswerLetter || "C";
+    return "ABCDEFGHI".slice(0, "ABCDEFGHI".indexOf(maxLetter) + 1).split("");
+  }
+
+  return [];
+}
+
+function isMultiAnswer(question: ExamQuestion) {
+  const text = `${question.question_text} ${question.instruction || ""}`.toLowerCase();
+  const answer = (question.answer || "").toLowerCase();
+  return answer.includes("in either order") || /\bchoose\s+(two|three|four)\b/.test(text);
+}
+
+const styles: Record<string, React.CSSProperties> = {
+  toolbar: {
+    display: "grid",
+    gridTemplateColumns: "minmax(140px, 180px) 1fr auto",
+    gap: 12,
+    alignItems: "end",
+  },
+  field: {
+    display: "grid",
+    gap: 6,
+  },
+  label: {
+    fontSize: 13,
+    fontWeight: 700,
+    color: "#374151",
+  },
+  setInfo: {
+    display: "grid",
+    gap: 4,
+    color: "#374151",
+  },
+  actions: {
+    display: "flex",
+    gap: 8,
+    flexWrap: "wrap",
+  },
+  audioGrid: {
+    display: "grid",
+    gap: 12,
+  },
+  audioItem: {
+    display: "grid",
+    gap: 8,
+  },
+  audio: {
+    width: "100%",
+  },
+  summaryGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))",
+    gap: 12,
+    marginBottom: 16,
+  },
+  metric: {
+    display: "grid",
+    gap: 4,
+    padding: 12,
+    border: "1px solid #e5e7eb",
+    borderRadius: 8,
+    background: "#ffffff",
+  },
+  level: {
+    color: "#111827",
+    fontWeight: 700,
+  },
+  insight: {
+    marginTop: 12,
+  },
+  planBox: {
+    display: "grid",
+    gap: 8,
+    marginTop: 16,
+    padding: 14,
+    borderRadius: 8,
+    border: "1px solid #d1d5db",
+    background: "#f9fafb",
+  },
+  questionList: {
+    display: "grid",
+    gap: 16,
+  },
+  questionMeta: {
+    display: "flex",
+    gap: 8,
+    flexWrap: "wrap",
+    color: "#6b7280",
+    fontSize: 13,
+    marginBottom: 10,
+  },
+  questionText: {
+    whiteSpace: "pre-wrap",
+    fontFamily: "inherit",
+    lineHeight: 1.55,
+    background: "#f9fafb",
+    border: "1px solid #e5e7eb",
+    borderRadius: 8,
+    padding: 12,
+    overflowX: "auto",
+  },
+  choiceGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(52px, 1fr))",
+    gap: 8,
+  },
+  choiceButton: {
+    padding: "10px 12px",
+    borderRadius: 8,
+    border: "1px solid #d1d5db",
+    color: "#111827",
+    fontWeight: 700,
+    cursor: "pointer",
+  },
+  correctBox: {
+    display: "grid",
+    gap: 4,
+    marginTop: 12,
+    padding: 12,
+    borderRadius: 8,
+    border: "1px solid #bbf7d0",
+    background: "#f0fdf4",
+    color: "#166534",
+  },
+  wrongBox: {
+    display: "grid",
+    gap: 4,
+    marginTop: 12,
+    padding: 12,
+    borderRadius: 8,
+    border: "1px solid #fecaca",
+    background: "#fef2f2",
+    color: "#991b1b",
+  },
+  muted: {
+    color: "#6b7280",
+  },
+  error: {
+    padding: 12,
+    marginBottom: 20,
+    borderRadius: 8,
+    background: "#fee2e2",
+    color: "#991b1b",
+    border: "1px solid #fecaca",
+  },
+};

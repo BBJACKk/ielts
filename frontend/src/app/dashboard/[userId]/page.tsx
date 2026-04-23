@@ -161,6 +161,12 @@ export default function DashboardPage() {
           <a href={`/daily-plan/${userId}`}>
             <button style={btnStyle}>Daily Plan</button>
           </a>
+          <a href={`/listening?user_id=${userId}`}>
+            <button style={btnStyle}>Listening Practice</button>
+          </a>
+          <a href={`/reading?user_id=${userId}`}>
+            <button style={btnStyle}>Reading Practice</button>
+          </a>
         </div>
       </SectionCard>
 

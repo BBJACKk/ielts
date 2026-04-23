@@ -1,4 +1,5 @@
 from pydantic import BaseModel, ConfigDict
+from typing import Literal
 
 
 class ExamQuestionOut(BaseModel):
@@ -54,3 +55,23 @@ class ExamAudioTrack(BaseModel):
     label: str
     url: str
     file_name: str
+
+
+class ExamPracticeSet(BaseModel):
+    set: ExamSetSummary
+    questions: list[ExamQuestionOut]
+    audio_tracks: list[ExamAudioTrack] = []
+
+
+class ExamPracticeAnswerIn(BaseModel):
+    question_id: int
+    question_no: int | None = None
+    answer: str = ""
+
+
+class ExamPracticeSubmit(BaseModel):
+    user_id: int
+    module: Literal["listening", "reading"]
+    book_no: int
+    test_no: int
+    answers: list[ExamPracticeAnswerIn]

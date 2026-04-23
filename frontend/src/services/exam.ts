@@ -57,6 +57,26 @@ export interface ExamAudioTrack {
   file_name: string;
 }
 
+export interface ExamPracticeSet {
+  set: ExamSetSummary;
+  questions: ExamQuestion[];
+  audio_tracks: ExamAudioTrack[];
+}
+
+export interface ExamPracticeAnswer {
+  question_id: number;
+  question_no?: number;
+  answer: string;
+}
+
+export interface ExamPracticeSubmitPayload {
+  user_id: number;
+  module: "listening" | "reading";
+  book_no: number;
+  test_no: number;
+  answers: ExamPracticeAnswer[];
+}
+
 export interface ExamQuestionParams {
   module?: string;
   book_no?: number;
@@ -91,5 +111,17 @@ export async function getExamAudioTracks(bookNo: number, testNo?: number) {
   const res = await api.get<ExamAudioTrack[]>("/exam/audio-tracks", {
     params: { book_no: bookNo, test_no: testNo },
   });
+  return res.data;
+}
+
+export async function getRandomExamSet(module: "listening" | "reading") {
+  const res = await api.get<ExamPracticeSet>("/exam/random-set", {
+    params: { module },
+  });
+  return res.data;
+}
+
+export async function submitExamPractice(payload: ExamPracticeSubmitPayload) {
+  const res = await api.post("/exam/submit-practice", payload);
   return res.data;
 }

@@ -4,6 +4,8 @@ from sqlalchemy.orm import Session
 
 from app.database import get_db
 from app.schemas.exam import (
+    ExamPracticeSet,
+    ExamPracticeSubmit,
     ExamQuestionList,
     ExamQuestionOut,
     ExamAudioTrack,
@@ -16,8 +18,10 @@ from app.services.exam_service import (
     get_exam_question,
     get_exam_sets,
     get_quality_summary,
+    get_random_exam_practice_set,
     get_question_type_summary,
     query_exam_questions,
+    submit_exam_practice,
 )
 
 router = APIRouter(prefix="/exam", tags=["Exam"])
@@ -45,6 +49,32 @@ def list_questions(
         limit=limit,
     )
     return {"total": total, "items": items}
+
+
+@router.get("/random-set", response_model=ExamPracticeSet)
+def random_practice_set(
+    module: str = Query(pattern="^(listening|reading)$"),
+    db: Session = Depends(get_db),
+):
+    chosen, questions = get_random_exam_practice_set(db, module)
+    if not chosen or not questions:
+        raise HTTPException(status_code=404, detail="No practice set found.")
+
+    audio_tracks = []
+    if module == "listening":
+        audio_tracks = [
+            {key: value for key, value in item.items() if key != "file_path"}
+            for item in list_audio_tracks(chosen["book_no"], chosen["test_no"])
+        ]
+    return {"set": chosen, "questions": questions, "audio_tracks": audio_tracks}
+
+
+@router.post("/submit-practice")
+def submit_practice(data: ExamPracticeSubmit, db: Session = Depends(get_db)):
+    try:
+        return submit_exam_practice(db, data)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
 @router.get("/questions/{question_id}", response_model=ExamQuestionOut)
