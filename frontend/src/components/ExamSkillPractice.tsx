@@ -516,12 +516,20 @@ function getChoiceItems(question: ExamQuestion): ChoiceItem[] {
   const answer = (question.answer || "").trim();
   const text = cleanExamText(question.question_text || "");
   const upperAnswer = answer.toUpperCase();
+  const questionType = (question.question_type || "").toLowerCase();
+  const choiceTask =
+    ["matching", "map_labelling", "multiple_choice", "multi_select"].includes(questionType) ||
+    /choose\s+(?:the correct|two|three|four|five|six)|correct letter/i.test(text);
 
   if (["TRUE", "FALSE", "NOT GIVEN"].includes(upperAnswer)) {
     return ["TRUE", "FALSE", "NOT GIVEN"].map((label) => ({ label, text: label }));
   }
   if (["YES", "NO", "NOT GIVEN"].includes(upperAnswer)) {
     return ["YES", "NO", "NOT GIVEN"].map((label) => ({ label, text: label }));
+  }
+
+  if (!choiceTask) {
+    return [];
   }
 
   const optionMap = optionTextMap(text);
@@ -557,16 +565,23 @@ function getChoiceItems(question: ExamQuestion): ChoiceItem[] {
 
 function optionTextMap(text: string) {
   const map = new Map<string, string>();
-  const compact = text
-    .replace(/\s+/g, " ")
-    .replace(/\b([A-I])\s*[-_]\s+/g, "$1 ")
-    .replace(/[•●]\s+/g, "E ");
+  const lines = text
+    .replace(/[•●]\s+/g, "E ")
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter(Boolean);
 
-  const optionPattern = /\b([A-I])[\).]?\s+([^A-I]{2,120}?)(?=\s+\b[A-I][\).]?\s+|\s*$)/g;
-  for (const match of compact.matchAll(optionPattern)) {
+  for (const line of lines) {
+    const match = line.match(/^([A-I])[\).]?\s*[-_=]?\s+(.{2,140})$/);
+    if (!match) continue;
     const label = match[1];
     const optionText = match[2].trim().replace(/[.;,]\s*$/, "");
-    if (optionText && !/^questions?\b/i.test(optionText) && !/^\d/.test(optionText)) {
+    if (
+      optionText &&
+      !/^questions?\b/i.test(optionText) &&
+      !/^\d/.test(optionText) &&
+      !/^[-_=]+$/.test(optionText)
+    ) {
       map.set(label, optionText);
     }
   }
@@ -684,7 +699,9 @@ const styles: Record<string, React.CSSProperties> = {
     position: "sticky",
     top: 84,
     display: "grid",
+    gridTemplateRows: "auto minmax(0, 1fr)",
     gap: 12,
+    height: "calc(100vh - 110px)",
     maxHeight: "calc(100vh - 110px)",
     padding: 18,
     borderRadius: 8,
@@ -706,6 +723,8 @@ const styles: Record<string, React.CSSProperties> = {
   },
   passageArticle: {
     overflowY: "auto",
+    minHeight: 0,
+    maxHeight: "100%",
     paddingRight: 6,
     lineHeight: 1.72,
   },
