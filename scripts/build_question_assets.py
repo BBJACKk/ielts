@@ -28,6 +28,7 @@ def parse_args() -> argparse.Namespace:
 def source_for_book(source: Path, book_no: int, source_file: str | None) -> Path:
     candidates: list[Path] = []
     if source_file:
+        source_file = Path(source_file).name
         candidates.extend(
             [
                 source / source_file,
@@ -63,12 +64,13 @@ def render_page(pdf_path: Path, page_no: int, output_path: Path, *, scale: float
         doc.close()
 
 
+VISUAL_QUESTION_TYPES = {"matching", "map_labelling", "multiple_choice", "multi_select"}
+
+
 def group_visual_questions(rows: list[dict]) -> list[dict]:
     groups: dict[tuple[int, int, str, int, str], dict] = {}
     for row in rows:
-        if row.get("module") != "listening":
-            continue
-        if row.get("question_type") != "map_labelling":
+        if row.get("question_type") not in VISUAL_QUESTION_TYPES:
             continue
         source_page = row.get("source_page")
         if not source_page:
@@ -86,11 +88,11 @@ def group_visual_questions(rows: list[dict]) -> list[dict]:
                 "book_no": int(row["book_no"]),
                 "test_no": int(row["test_no"]),
                 "module": str(row["module"]),
-                "question_type": str(row.get("question_type") or ""),
+                "question_type": "visual_question_page",
                 "question_start": int(row["question_no"]),
                 "question_end": int(row["question_no"]),
                 "source_page": int(source_page),
-                "source_file": row.get("source_file"),
+                "source_file": Path(str(row.get("source_file"))).name if row.get("source_file") else None,
             },
         )
         item["question_start"] = min(item["question_start"], int(row["question_no"]))
@@ -111,7 +113,10 @@ def main() -> None:
         end = group["question_end"]
         source_page = group["source_page"]
         pdf_path = source_for_book(args.source, book_no, group.get("source_file"))
-        file_name = f"cambridge{book_no}_test{test_no}_listening_q{start}_{end}_{safe_slug(group['question_type'])}.jpg"
+        file_name = (
+            f"cambridge{book_no}_test{test_no}_{group['module']}"
+            f"_page{source_page}_q{start}_{end}_{safe_slug(group['question_type'])}.jpg"
+        )
         output_path = args.output_dir / file_name
         render_page(pdf_path, source_page, output_path, scale=args.scale, quality=args.quality)
         manifest.append(

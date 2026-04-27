@@ -23,8 +23,11 @@ type ChoiceItem = { label: string; text: string };
 
 interface PracticeResult {
   raw_score: number;
+  estimated_raw_score?: number;
   band_score: number;
   total_questions: number;
+  scored_questions?: number;
+  unscored_count?: number;
   answered_count: number;
   correct_count: number;
   wrong_count: number;
@@ -46,6 +49,7 @@ interface PracticeResult {
     user_answer: string;
     correct_answer?: string | null;
     correct: boolean;
+    scored?: boolean;
   }>;
 }
 
@@ -366,9 +370,20 @@ function ResultPanel({ result }: { result: PracticeResult }) {
   return (
     <SectionCard title="AI Diagnosis">
       <div style={styles.summaryGrid}>
-        <Metric label="Score" value={`${result.raw_score}/${result.total_questions}`} />
+        <Metric
+          label="Score"
+          value={`${result.raw_score}/${result.scored_questions || result.total_questions}`}
+        />
+        <Metric label="Est. raw" value={`${result.estimated_raw_score ?? result.raw_score}/40`} />
         <Metric label="Band" value={String(result.band_score)} />
-        <Metric label="Wrong" value={String(result.wrong_count)} />
+        <Metric
+          label="Review"
+          value={
+            result.unscored_count
+              ? `${result.wrong_count} wrong, ${result.unscored_count} unscored`
+              : String(result.wrong_count)
+          }
+        />
         <Metric label="AI" value={result.ai_feedback_used ? "Zhipu" : "Fallback"} />
       </div>
       <p style={styles.level}>{result.level_summary}</p>
@@ -498,10 +513,13 @@ function QuestionCard({
       )}
 
       {result ? (
-        <div style={result.correct ? styles.correctBox : styles.wrongBox}>
-          <strong>{result.correct ? "Correct" : "Review"}</strong>
+        <div style={!result.scored ? styles.unscoredBox : result.correct ? styles.correctBox : styles.wrongBox}>
+          <strong>{!result.scored ? "Not scored" : result.correct ? "Correct" : "Review"}</strong>
           <span>Your answer: {result.user_answer || "blank"}</span>
-          <span>Answer key: {result.correct_answer || "-"}</span>
+          <span>
+            Answer key:{" "}
+            {!result.scored ? "needs manual review" : result.correct_answer || "-"}
+          </span>
         </div>
       ) : null}
     </SectionCard>
@@ -866,6 +884,16 @@ const styles: Record<string, React.CSSProperties> = {
     border: "1px solid #fecaca",
     background: "#fef2f2",
     color: "#991b1b",
+  },
+  unscoredBox: {
+    display: "grid",
+    gap: 4,
+    marginTop: 12,
+    padding: 12,
+    borderRadius: 8,
+    border: "1px solid #fde68a",
+    background: "#fffbeb",
+    color: "#92400e",
   },
   muted: {
     color: "#6b7280",

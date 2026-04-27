@@ -526,6 +526,39 @@ def is_practice_answer_correct(user_answer: str, correct_answer: str) -> bool:
     return normalized_user in answer_variants(correct_answer)
 
 
+def is_reliable_practice_answer(question) -> bool:
+    answer = (question.answer or "").strip()
+    if not answer:
+        return False
+
+    qtype = (question.question_type or "").lower()
+    text_value = f"{question.instruction or ''}\n{question.question_text or ''}".lower()
+    letter_task = (
+        "correct letter" in text_value
+        or "choose two" in text_value
+        or "choose three" in text_value
+        or "choose four" in text_value
+        or "choose five" in text_value
+        or "choose six" in text_value
+        or qtype in {"map_labelling", "multiple_choice", "multi_select"}
+    )
+
+    if qtype == "map_labelling":
+        return bool(re.fullmatch(r"[A-J]", answer, flags=re.I))
+
+    if qtype == "multi_select":
+        return bool(re.findall(r"\b[A-J]\b", answer.upper()))
+
+    if letter_task and qtype in {"matching", "multiple_choice"}:
+        if re.fullmatch(r"[A-J]", answer, flags=re.I):
+            return True
+        if "heading" in text_value and re.fullmatch(r"i{1,3}|iv|v|vi{0,3}|ix|x", answer, flags=re.I):
+            return True
+        return False
+
+    return True
+
+
 def _band_for_module(module: str, raw_score: int) -> float:
     if module == "reading":
         return reading_raw_to_band(raw_score)
@@ -757,13 +790,16 @@ def submit_exam_practice(db: Session, data) -> dict:
 
     result_rows = []
     raw_score = 0
+    scored_questions = 0
     answered_count = 0
     for question in questions:
         user_answer = answer_by_id.get(question.id, answer_by_no.get(question.question_no, ""))
         if user_answer.strip():
             answered_count += 1
-        correct = is_practice_answer_correct(user_answer, question.answer or "")
+        scored = is_reliable_practice_answer(question)
+        correct = is_practice_answer_correct(user_answer, question.answer or "") if scored else False
         raw_score += int(correct)
+        scored_questions += int(scored)
         result_rows.append(
             {
                 "question_id": question.id,
@@ -773,23 +809,27 @@ def submit_exam_practice(db: Session, data) -> dict:
                 "user_answer": user_answer,
                 "correct_answer": question.answer,
                 "correct": correct,
+                "scored": scored,
             }
         )
 
-    band_score = _band_for_module(data.module, raw_score)
-    wrong_rows = [row for row in result_rows if not row["correct"]]
+    estimated_raw_score = (
+        round((raw_score / scored_questions) * 40) if scored_questions else 0
+    )
+    band_score = _band_for_module(data.module, estimated_raw_score)
+    wrong_rows = [row for row in result_rows if row["scored"] and not row["correct"]]
     fallback_feedback = _feedback_for_module(
         data.module,
-        raw_score=raw_score,
+        raw_score=estimated_raw_score,
         band_score=band_score,
         wrong_rows=wrong_rows,
     )
     feedback, ai_feedback_used = _generate_ai_practice_feedback(
         module=data.module,
         user=user,
-        raw_score=raw_score,
+        raw_score=estimated_raw_score,
         band_score=band_score,
-        total_questions=len(questions),
+        total_questions=40,
         wrong_rows=wrong_rows,
         fallback=fallback_feedback,
     )
@@ -841,8 +881,11 @@ def submit_exam_practice(db: Session, data) -> dict:
         "book_no": data.book_no,
         "test_no": data.test_no,
         "raw_score": raw_score,
+        "estimated_raw_score": estimated_raw_score,
         "band_score": band_score,
         "total_questions": len(questions),
+        "scored_questions": scored_questions,
+        "unscored_count": len(questions) - scored_questions,
         "answered_count": answered_count,
         "correct_count": raw_score,
         "wrong_count": len(wrong_rows),
