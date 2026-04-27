@@ -6,15 +6,18 @@ import SectionCard from "@/components/SectionCard";
 import {
   ExamAudioTrack,
   ExamQuestion,
+  ExamReadingPassage,
   getApiBaseUrl,
   getExamAudioTracks,
   getExamQuestions,
   getRandomExamSet,
+  getReadingPassages,
   submitExamPractice,
 } from "@/services/exam";
 
 type ModuleType = "listening" | "reading";
 type AnswerMap = Record<number, string>;
+type ChoiceItem = { label: string; text: string };
 
 interface PracticeResult {
   raw_score: number;
@@ -58,6 +61,8 @@ export default function ExamSkillPractice({
   const [testNo, setTestNo] = useState<number | null>(null);
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
   const [tracks, setTracks] = useState<ExamAudioTrack[]>([]);
+  const [readingPassages, setReadingPassages] = useState<ExamReadingPassage[]>([]);
+  const [activePassageNo, setActivePassageNo] = useState(1);
   const [answers, setAnswers] = useState<AnswerMap>({});
   const [result, setResult] = useState<PracticeResult | null>(null);
   const [loading, setLoading] = useState(false);
@@ -107,10 +112,14 @@ export default function ExamSkillPractice({
         }),
         module === "listening" ? getExamAudioTracks(nextBookNo, nextTestNo) : Promise.resolve([]),
       ]);
+      const passageData =
+        module === "reading" ? await getReadingPassages(nextBookNo, nextTestNo) : [];
       setBookNo(nextBookNo);
       setTestNo(nextTestNo);
       setQuestions(questionData.items);
       setTracks(audioData);
+      setReadingPassages(passageData);
+      setActivePassageNo(passageData[0]?.passage_no || 1);
     } catch {
       setError("Unable to load this practice set.");
     } finally {
@@ -130,6 +139,8 @@ export default function ExamSkillPractice({
       setTestNo(data.set.test_no);
       setQuestions(data.questions);
       setTracks(data.audio_tracks || []);
+      setReadingPassages(data.reading_passages || []);
+      setActivePassageNo(data.reading_passages?.[0]?.passage_no || 1);
       if (storageKey) {
         window.localStorage.setItem(
           storageKey,
@@ -259,19 +270,85 @@ export default function ExamSkillPractice({
         </SectionCard>
       ) : null}
 
-      <div style={styles.questionList}>
-        {questions.map((question) => (
-          <QuestionCard
-            key={question.id}
-            question={question}
-            value={answers[question.id] || ""}
-            result={resultByQuestionId.get(question.id)}
-            onChange={(value) => setAnswer(question, value)}
-            onToggle={(value) => toggleMultiAnswer(question, value)}
+      {module === "reading" ? (
+        <div style={styles.readingShell}>
+          <ReadingPassagePanel
+            passages={readingPassages}
+            activePassageNo={activePassageNo}
+            onSelect={setActivePassageNo}
           />
+          <div style={styles.questionList}>
+            {questions.map((question) => (
+              <QuestionCard
+                key={question.id}
+                question={question}
+                value={answers[question.id] || ""}
+                result={resultByQuestionId.get(question.id)}
+                onChange={(value) => setAnswer(question, value)}
+                onToggle={(value) => toggleMultiAnswer(question, value)}
+                onFocusPassage={() => setActivePassageNo(passageNoForQuestion(question))}
+              />
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div style={styles.questionList}>
+          {questions.map((question) => (
+            <QuestionCard
+              key={question.id}
+              question={question}
+              value={answers[question.id] || ""}
+              result={resultByQuestionId.get(question.id)}
+              onChange={(value) => setAnswer(question, value)}
+              onToggle={(value) => toggleMultiAnswer(question, value)}
+            />
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+function ReadingPassagePanel({
+  passages,
+  activePassageNo,
+  onSelect,
+}: {
+  passages: ExamReadingPassage[];
+  activePassageNo: number;
+  onSelect: (passageNo: number) => void;
+}) {
+  const active = passages.find((item) => item.passage_no === activePassageNo) || passages[0];
+
+  return (
+    <section style={styles.passagePanel}>
+      <div style={styles.passageTabs}>
+        {passages.map((passage) => (
+          <button
+            key={passage.passage_no}
+            type="button"
+            style={{
+              ...styles.passageTab,
+              background: passage.passage_no === active?.passage_no ? "#111827" : "#ffffff",
+              color: passage.passage_no === active?.passage_no ? "#ffffff" : "#111827",
+            }}
+            onClick={() => onSelect(passage.passage_no)}
+          >
+            Passage {passage.passage_no}
+          </button>
         ))}
       </div>
-    </>
+      {active ? (
+        <article style={styles.passageArticle}>
+          <h2 style={styles.passageTitle}>{active.title || `Reading Passage ${active.passage_no}`}</h2>
+          <div style={styles.passageText}>{active.passage_text}</div>
+        </article>
+      ) : (
+        <div style={styles.passageEmpty}>
+          Reading passage text is not available for this set yet.
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -329,41 +406,60 @@ function QuestionCard({
   result,
   onChange,
   onToggle,
+  onFocusPassage,
 }: {
   question: ExamQuestion;
   value: string;
   result?: PracticeResult["results"][number];
   onChange: (value: string) => void;
   onToggle: (value: string) => void;
+  onFocusPassage?: () => void;
 }) {
-  const choices = getChoices(question);
+  const choices = getChoiceItems(question);
   const multi = isMultiAnswer(question);
   const selectedValues = new Set(value.split(/\s+/).filter(Boolean));
+  const optionBank = choices.filter((choice) => choice.text !== choice.label);
 
   return (
     <SectionCard title={`Q${question.question_no}`}>
       <div style={styles.questionMeta}>
         <span>{question.part_or_passage}</span>
         <span>{(question.question_type || "question").replaceAll("_", " ")}</span>
+        {onFocusPassage ? (
+          <button type="button" style={styles.inlineLink} onClick={onFocusPassage}>
+            Show passage
+          </button>
+        ) : null}
       </div>
-      <pre style={styles.questionText}>{question.question_text}</pre>
+      <pre style={styles.questionText}>{cleanExamText(question.question_text)}</pre>
+
+      {optionBank.length ? (
+        <div style={styles.optionBank}>
+          {optionBank.map((choice) => (
+            <span key={`bank-${choice.label}`} style={styles.optionBankItem}>
+              <strong>{choice.label}</strong>
+              {choice.text}
+            </span>
+          ))}
+        </div>
+      ) : null}
 
       {choices.length ? (
         <div style={styles.choiceGrid}>
           {choices.map((choice) => {
-            const selected = multi ? selectedValues.has(choice) : value === choice;
+            const selected = multi ? selectedValues.has(choice.label) : value === choice.label;
             return (
               <button
-                key={choice}
+                key={choice.label}
                 type="button"
                 style={{
                   ...styles.choiceButton,
                   borderColor: selected ? "#111827" : "#d1d5db",
                   background: selected ? "#eef2ff" : "#ffffff",
                 }}
-                onClick={() => (multi ? onToggle(choice) : onChange(choice))}
+                onClick={() => (multi ? onToggle(choice.label) : onChange(choice.label))}
               >
-                {choice}
+                {choice.text === choice.label ? choice.label : `${choice.label}. ${choice.text}`}
               </button>
             );
           })}
@@ -416,37 +512,89 @@ function resolveApiUrl(baseUrl: string, path: string) {
   return `${baseUrl}${path}`;
 }
 
-function getChoices(question: ExamQuestion) {
+function getChoiceItems(question: ExamQuestion): ChoiceItem[] {
   const answer = (question.answer || "").trim();
-  const text = question.question_text || "";
+  const text = cleanExamText(question.question_text || "");
   const upperAnswer = answer.toUpperCase();
 
   if (["TRUE", "FALSE", "NOT GIVEN"].includes(upperAnswer)) {
-    return ["TRUE", "FALSE", "NOT GIVEN"];
+    return ["TRUE", "FALSE", "NOT GIVEN"].map((label) => ({ label, text: label }));
   }
   if (["YES", "NO", "NOT GIVEN"].includes(upperAnswer)) {
-    return ["YES", "NO", "NOT GIVEN"];
+    return ["YES", "NO", "NOT GIVEN"].map((label) => ({ label, text: label }));
+  }
+
+  const optionMap = optionTextMap(text);
+  if (optionMap.size >= 2) {
+    return Array.from(optionMap.entries())
+      .sort(([left], [right]) => left.localeCompare(right))
+      .map(([label, optionText]) => ({ label, text: optionText }));
   }
 
   const letters = Array.from(
     new Set(
-      Array.from(text.matchAll(/(?:^|\n)\s*([A-I])[\)._\s]/g))
+      Array.from(text.matchAll(/(?:^|\n)\s*([A-I])[\)._\s-]/g))
         .map((match) => match[1])
         .filter(Boolean),
     ),
   );
   if (letters.length >= 2) {
-    return letters.sort();
+    return letters.sort().map((label) => ({ label, text: label }));
   }
 
   const answerLetters = answer.match(/\b[A-I]\b/g);
   if (answerLetters?.length) {
     const highestAnswerLetter = answerLetters.sort().at(-1);
-    const maxLetter = text.match(/A[-–—]([A-I])/)?.[1] || highestAnswerLetter || "C";
-    return "ABCDEFGHI".slice(0, "ABCDEFGHI".indexOf(maxLetter) + 1).split("");
+    const maxLetter = text.match(/A[-–—]\s*([A-I])/)?.[1] || highestAnswerLetter || "C";
+    return "ABCDEFGHI"
+      .slice(0, "ABCDEFGHI".indexOf(maxLetter) + 1)
+      .split("")
+      .map((label) => ({ label, text: label }));
   }
 
   return [];
+}
+
+function optionTextMap(text: string) {
+  const map = new Map<string, string>();
+  const compact = text
+    .replace(/\s+/g, " ")
+    .replace(/\b([A-I])\s*[-_]\s+/g, "$1 ")
+    .replace(/[•●]\s+/g, "E ");
+
+  const optionPattern = /\b([A-I])[\).]?\s+([^A-I]{2,120}?)(?=\s+\b[A-I][\).]?\s+|\s*$)/g;
+  for (const match of compact.matchAll(optionPattern)) {
+    const label = match[1];
+    const optionText = match[2].trim().replace(/[.;,]\s*$/, "");
+    if (optionText && !/^questions?\b/i.test(optionText) && !/^\d/.test(optionText)) {
+      map.set(label, optionText);
+    }
+  }
+  return map;
+}
+
+function cleanExamText(text: string) {
+  return text
+    .replace(/om™moow\s*p>/gi, "")
+    .replace(/moow\s*>/gi, "")
+    .replace(/moowp?>/gi, "")
+    .replace(/mwe[^\w\s]{0,6}/gi, "")
+    .replace(/皞|怱/g, "")
+    .replace(/\bC_\s+/g, "C ")
+    .replace(/\bH_\s+/g, "H ")
+    .replace(/[ \t]+\n/g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+function passageNoForQuestion(question: ExamQuestion) {
+  const marker = `${question.part_or_passage || ""} ${question.instruction || ""}`.match(
+    /passage\s*([1-3])/i,
+  );
+  if (marker) return Number(marker[1]);
+  if (question.question_no <= 13) return 1;
+  if (question.question_no <= 26) return 2;
+  return 3;
 }
 
 function isMultiAnswer(question: ExamQuestion) {
@@ -526,6 +674,57 @@ const styles: Record<string, React.CSSProperties> = {
     display: "grid",
     gap: 16,
   },
+  readingShell: {
+    display: "grid",
+    gridTemplateColumns: "minmax(320px, 0.95fr) minmax(360px, 1.05fr)",
+    gap: 18,
+    alignItems: "start",
+  },
+  passagePanel: {
+    position: "sticky",
+    top: 84,
+    display: "grid",
+    gap: 12,
+    maxHeight: "calc(100vh - 110px)",
+    padding: 18,
+    borderRadius: 8,
+    border: "1px solid #d1d5db",
+    background: "#ffffff",
+    overflow: "hidden",
+  },
+  passageTabs: {
+    display: "flex",
+    gap: 8,
+    flexWrap: "wrap",
+  },
+  passageTab: {
+    padding: "8px 10px",
+    borderRadius: 8,
+    border: "1px solid #d1d5db",
+    fontWeight: 700,
+    cursor: "pointer",
+  },
+  passageArticle: {
+    overflowY: "auto",
+    paddingRight: 6,
+    lineHeight: 1.72,
+  },
+  passageTitle: {
+    margin: "0 0 12px",
+    fontSize: 22,
+    color: "#111827",
+  },
+  passageText: {
+    whiteSpace: "pre-wrap",
+    color: "#1f2937",
+    fontSize: 16,
+  },
+  passageEmpty: {
+    padding: 12,
+    borderRadius: 8,
+    background: "#fef2f2",
+    color: "#991b1b",
+  },
   questionMeta: {
     display: "flex",
     gap: 8,
@@ -533,6 +732,14 @@ const styles: Record<string, React.CSSProperties> = {
     color: "#6b7280",
     fontSize: 13,
     marginBottom: 10,
+  },
+  inlineLink: {
+    padding: 0,
+    border: 0,
+    background: "transparent",
+    color: "#1d4ed8",
+    fontWeight: 700,
+    cursor: "pointer",
   },
   questionText: {
     whiteSpace: "pre-wrap",
@@ -546,7 +753,7 @@ const styles: Record<string, React.CSSProperties> = {
   },
   choiceGrid: {
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fit, minmax(52px, 1fr))",
+    gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
     gap: 8,
   },
   choiceButton: {
@@ -556,6 +763,22 @@ const styles: Record<string, React.CSSProperties> = {
     color: "#111827",
     fontWeight: 700,
     cursor: "pointer",
+    textAlign: "left",
+  },
+  optionBank: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))",
+    gap: 8,
+    margin: "0 0 12px",
+    padding: 12,
+    borderRadius: 8,
+    background: "#f3f4f6",
+  },
+  optionBankItem: {
+    display: "grid",
+    gridTemplateColumns: "24px 1fr",
+    gap: 6,
+    color: "#111827",
   },
   correctBox: {
     display: "grid",

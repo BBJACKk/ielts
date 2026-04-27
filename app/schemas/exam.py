@@ -57,10 +57,21 @@ class ExamAudioTrack(BaseModel):
     file_name: str
 
 
+class ExamReadingPassageOut(BaseModel):
+    book_no: int
+    test_no: int
+    passage_no: int
+    title: str | None = None
+    passage_text: str
+    source_page: int | None = None
+    source_file: str | None = None
+
+
 class ExamPracticeSet(BaseModel):
     set: ExamSetSummary
     questions: list[ExamQuestionOut]
     audio_tracks: list[ExamAudioTrack] = []
+    reading_passages: list[ExamReadingPassageOut] = []
 
 
 class ExamPracticeAnswerIn(BaseModel):

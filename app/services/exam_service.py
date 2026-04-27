@@ -22,6 +22,7 @@ from app.models.user import User
 from app.utils.scoring import listening_raw_to_band, reading_raw_to_band
 
 EXAM_QUESTIONS_SOURCE = DATA_DIR / "exams" / "rebuilt_final" / "cambridge12_20_questions.json"
+READING_PASSAGES_SOURCE = DATA_DIR / "exams" / "rebuilt_final" / "cambridge12_20_reading_passages.json"
 EXAM_SEED_METADATA_KEY = "exam_questions_seed_sha256"
 AUTO_REFRESH_EXAM_SEED = os.getenv("AUTO_REFRESH_EXAM_SEED", "true").lower() == "true"
 _seed_lock = threading.Lock()
@@ -41,6 +42,47 @@ def _load_seed_rows(source: Path = EXAM_QUESTIONS_SOURCE) -> list[dict]:
     if not isinstance(payload, list):
         raise ValueError(f"Exam seed file must contain a JSON array: {source}")
     return payload
+
+
+@lru_cache(maxsize=1)
+def _reading_passages() -> list[dict]:
+    if not READING_PASSAGES_SOURCE.exists():
+        return []
+    with READING_PASSAGES_SOURCE.open("r", encoding="utf-8") as handle:
+        payload = json.load(handle)
+    if not isinstance(payload, list):
+        return []
+    return sorted(
+        [
+            {
+                "book_no": int(row["book_no"]),
+                "test_no": int(row["test_no"]),
+                "passage_no": int(row["passage_no"]),
+                "title": _as_text(row.get("title")),
+                "passage_text": _as_text(row.get("passage_text")) or "",
+                "source_page": row.get("source_page"),
+                "source_file": _as_text(row.get("source_file")),
+            }
+            for row in payload
+            if row.get("passage_text")
+        ],
+        key=lambda row: (row["book_no"], row["test_no"], row["passage_no"]),
+    )
+
+
+def get_reading_passages(
+    book_no: int,
+    test_no: int,
+    passage_no: int | None = None,
+) -> list[dict]:
+    rows = [
+        row
+        for row in _reading_passages()
+        if row["book_no"] == book_no and row["test_no"] == test_no
+    ]
+    if passage_no is not None:
+        rows = [row for row in rows if row["passage_no"] == passage_no]
+    return rows
 
 
 def _seed_source_hash(source: Path = EXAM_QUESTIONS_SOURCE) -> str:

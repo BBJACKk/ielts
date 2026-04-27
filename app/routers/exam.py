@@ -11,6 +11,7 @@ from app.schemas.exam import (
     ExamAudioTrack,
     ExamQuestionTypeSummary,
     ExamQualitySummary,
+    ExamReadingPassageOut,
     ExamSetSummary,
 )
 from app.services.audio_service import find_audio_file, list_audio_tracks
@@ -20,6 +21,7 @@ from app.services.exam_service import (
     get_quality_summary,
     get_random_exam_practice_set,
     get_question_type_summary,
+    get_reading_passages,
     query_exam_questions,
     submit_exam_practice,
 )
@@ -66,7 +68,15 @@ def random_practice_set(
             {key: value for key, value in item.items() if key != "file_path"}
             for item in list_audio_tracks(chosen["book_no"], chosen["test_no"])
         ]
-    return {"set": chosen, "questions": questions, "audio_tracks": audio_tracks}
+    reading_passages = []
+    if module == "reading":
+        reading_passages = get_reading_passages(chosen["book_no"], chosen["test_no"])
+    return {
+        "set": chosen,
+        "questions": questions,
+        "audio_tracks": audio_tracks,
+        "reading_passages": reading_passages,
+    }
 
 
 @router.post("/submit-practice")
@@ -93,6 +103,11 @@ def list_exam_sets(db: Session = Depends(get_db)):
 @router.get("/question-types", response_model=list[ExamQuestionTypeSummary])
 def list_question_types(db: Session = Depends(get_db)):
     return get_question_type_summary(db)
+
+
+@router.get("/reading-passages", response_model=list[ExamReadingPassageOut])
+def reading_passages(book_no: int, test_no: int, passage_no: int | None = None):
+    return get_reading_passages(book_no, test_no, passage_no)
 
 
 @router.get("/quality", response_model=list[ExamQualitySummary])

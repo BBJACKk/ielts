@@ -57,10 +57,21 @@ export interface ExamAudioTrack {
   file_name: string;
 }
 
+export interface ExamReadingPassage {
+  book_no: number;
+  test_no: number;
+  passage_no: number;
+  title?: string | null;
+  passage_text: string;
+  source_page?: number | null;
+  source_file?: string | null;
+}
+
 export interface ExamPracticeSet {
   set: ExamSetSummary;
   questions: ExamQuestion[];
   audio_tracks: ExamAudioTrack[];
+  reading_passages: ExamReadingPassage[];
 }
 
 export interface ExamPracticeAnswer {
@@ -110,6 +121,13 @@ export async function getExamQuality() {
 export async function getExamAudioTracks(bookNo: number, testNo?: number) {
   const res = await api.get<ExamAudioTrack[]>("/exam/audio-tracks", {
     params: { book_no: bookNo, test_no: testNo },
+  });
+  return res.data;
+}
+
+export async function getReadingPassages(bookNo: number, testNo: number, passageNo?: number) {
+  const res = await api.get<ExamReadingPassage[]>("/exam/reading-passages", {
+    params: { book_no: bookNo, test_no: testNo, passage_no: passageNo },
   });
   return res.data;
 }
