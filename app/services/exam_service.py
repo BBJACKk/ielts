@@ -23,6 +23,8 @@ from app.utils.scoring import listening_raw_to_band, reading_raw_to_band
 
 EXAM_QUESTIONS_SOURCE = DATA_DIR / "exams" / "rebuilt_final" / "cambridge12_20_questions.json"
 READING_PASSAGES_SOURCE = DATA_DIR / "exams" / "rebuilt_final" / "cambridge12_20_reading_passages.json"
+QUESTION_ASSETS_DIR = DATA_DIR / "exams" / "assets"
+QUESTION_ASSETS_SOURCE = QUESTION_ASSETS_DIR / "question_assets.json"
 EXAM_SEED_METADATA_KEY = "exam_questions_seed_sha256"
 AUTO_REFRESH_EXAM_SEED = os.getenv("AUTO_REFRESH_EXAM_SEED", "true").lower() == "true"
 _seed_lock = threading.Lock()
@@ -83,6 +85,57 @@ def get_reading_passages(
     if passage_no is not None:
         rows = [row for row in rows if row["passage_no"] == passage_no]
     return rows
+
+
+@lru_cache(maxsize=1)
+def _question_assets() -> list[dict]:
+    if not QUESTION_ASSETS_SOURCE.exists():
+        return []
+    with QUESTION_ASSETS_SOURCE.open("r", encoding="utf-8") as handle:
+        payload = json.load(handle)
+    if not isinstance(payload, list):
+        return []
+    return sorted(
+        [
+            {
+                "book_no": int(row["book_no"]),
+                "test_no": int(row["test_no"]),
+                "module": str(row["module"]),
+                "question_type": _as_text(row.get("question_type")),
+                "question_start": int(row["question_start"]),
+                "question_end": int(row["question_end"]),
+                "source_page": row.get("source_page"),
+                "source_file": _as_text(row.get("source_file")),
+                "file_name": str(row["file_name"]),
+                "url": str(row["url"]),
+            }
+            for row in payload
+            if row.get("file_name") and row.get("url")
+        ],
+        key=lambda row: (row["book_no"], row["test_no"], row["module"], row["question_start"]),
+    )
+
+
+def get_question_assets(
+    book_no: int,
+    test_no: int,
+    module: str | None = None,
+) -> list[dict]:
+    rows = [
+        row
+        for row in _question_assets()
+        if row["book_no"] == book_no and row["test_no"] == test_no
+    ]
+    if module:
+        rows = [row for row in rows if row["module"] == module]
+    return rows
+
+
+def get_question_asset_path(file_name: str) -> Path | None:
+    if Path(file_name).name != file_name:
+        return None
+    path = QUESTION_ASSETS_DIR / file_name
+    return path if path.exists() else None
 
 
 def _seed_source_hash(source: Path = EXAM_QUESTIONS_SOURCE) -> str:

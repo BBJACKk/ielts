@@ -6,10 +6,12 @@ import SectionCard from "@/components/SectionCard";
 import {
   ExamAudioTrack,
   ExamQuestion,
+  ExamQuestionAsset,
   ExamReadingPassage,
   getApiBaseUrl,
   getExamAudioTracks,
   getExamQuestions,
+  getQuestionAssets,
   getRandomExamSet,
   getReadingPassages,
   submitExamPractice,
@@ -62,6 +64,7 @@ export default function ExamSkillPractice({
   const [questions, setQuestions] = useState<ExamQuestion[]>([]);
   const [tracks, setTracks] = useState<ExamAudioTrack[]>([]);
   const [readingPassages, setReadingPassages] = useState<ExamReadingPassage[]>([]);
+  const [questionAssets, setQuestionAssets] = useState<ExamQuestionAsset[]>([]);
   const [activePassageNo, setActivePassageNo] = useState(1);
   const [answers, setAnswers] = useState<AnswerMap>({});
   const [result, setResult] = useState<PracticeResult | null>(null);
@@ -114,11 +117,13 @@ export default function ExamSkillPractice({
       ]);
       const passageData =
         module === "reading" ? await getReadingPassages(nextBookNo, nextTestNo) : [];
+      const assetData = await getQuestionAssets(nextBookNo, nextTestNo, module);
       setBookNo(nextBookNo);
       setTestNo(nextTestNo);
       setQuestions(questionData.items);
       setTracks(audioData);
       setReadingPassages(passageData);
+      setQuestionAssets(assetData);
       setActivePassageNo(passageData[0]?.passage_no || 1);
     } catch {
       setError("Unable to load this practice set.");
@@ -140,6 +145,7 @@ export default function ExamSkillPractice({
       setQuestions(data.questions);
       setTracks(data.audio_tracks || []);
       setReadingPassages(data.reading_passages || []);
+      setQuestionAssets(data.question_assets || []);
       setActivePassageNo(data.reading_passages?.[0]?.passage_no || 1);
       if (storageKey) {
         window.localStorage.setItem(
@@ -282,6 +288,8 @@ export default function ExamSkillPractice({
               <QuestionCard
                 key={question.id}
                 question={question}
+                asset={assetForQuestion(questionAssets, question)}
+                apiBaseUrl={apiBaseUrl}
                 value={answers[question.id] || ""}
                 result={resultByQuestionId.get(question.id)}
                 onChange={(value) => setAnswer(question, value)}
@@ -297,6 +305,8 @@ export default function ExamSkillPractice({
             <QuestionCard
               key={question.id}
               question={question}
+              asset={assetForQuestion(questionAssets, question)}
+              apiBaseUrl={apiBaseUrl}
               value={answers[question.id] || ""}
               result={resultByQuestionId.get(question.id)}
               onChange={(value) => setAnswer(question, value)}
@@ -402,6 +412,8 @@ function InsightList({ title, items }: { title: string; items: string[] }) {
 
 function QuestionCard({
   question,
+  asset,
+  apiBaseUrl,
   value,
   result,
   onChange,
@@ -409,6 +421,8 @@ function QuestionCard({
   onFocusPassage,
 }: {
   question: ExamQuestion;
+  asset?: ExamQuestionAsset;
+  apiBaseUrl: string;
   value: string;
   result?: PracticeResult["results"][number];
   onChange: (value: string) => void;
@@ -432,6 +446,16 @@ function QuestionCard({
         ) : null}
       </div>
       <pre style={styles.questionText}>{cleanExamText(question.question_text)}</pre>
+
+      {asset && question.question_no === asset.question_start ? (
+        <div style={styles.assetFrame}>
+          <img
+            src={resolveApiUrl(apiBaseUrl, asset.url)}
+            alt={`Cambridge ${asset.book_no} Test ${asset.test_no} Questions ${asset.question_start}-${asset.question_end}`}
+            style={styles.assetImage}
+          />
+        </div>
+      ) : null}
 
       {optionBank.length ? (
         <div style={styles.optionBank}>
@@ -510,6 +534,15 @@ function resolveApiUrl(baseUrl: string, path: string) {
     return `${baseUrl}/${path}`;
   }
   return `${baseUrl}${path}`;
+}
+
+function assetForQuestion(assets: ExamQuestionAsset[], question: ExamQuestion) {
+  return assets.find(
+    (asset) =>
+      asset.module === question.module &&
+      question.question_no >= asset.question_start &&
+      question.question_no <= asset.question_end,
+  );
 }
 
 function getChoiceItems(question: ExamQuestion): ChoiceItem[] {
@@ -769,6 +802,21 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: 8,
     padding: 12,
     overflowX: "auto",
+  },
+  assetFrame: {
+    margin: "12px 0",
+    padding: 10,
+    borderRadius: 8,
+    border: "1px solid #d1d5db",
+    background: "#ffffff",
+    overflowX: "auto",
+  },
+  assetImage: {
+    display: "block",
+    width: "100%",
+    maxWidth: 760,
+    height: "auto",
+    margin: "0 auto",
   },
   choiceGrid: {
     display: "grid",

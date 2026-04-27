@@ -1,0 +1,122 @@
+[
+  {
+    "book_no": 12,
+    "test_no": 4,
+    "module": "listening",
+    "question_type": "map_labelling",
+    "question_start": 15,
+    "question_end": 20,
+    "source_page": 76,
+    "source_file": "Cambridge-Practice-Tests-for-IELTS-12.pdf",
+    "file_name": "cambridge12_test4_listening_q15_20_map_labelling.jpg",
+    "url": "/exam/assets/cambridge12_test4_listening_q15_20_map_labelling.jpg"
+  },
+  {
+    "book_no": 13,
+    "test_no": 1,
+    "module": "listening",
+    "question_type": "map_labelling",
+    "question_start": 14,
+    "question_end": 20,
+    "source_page": 13,
+    "source_file": "Cambridge-IELTS-13.pdf",
+    "file_name": "cambridge13_test1_listening_q14_20_map_labelling.jpg",
+    "url": "/exam/assets/cambridge13_test1_listening_q14_20_map_labelling.jpg"
+  },
+  {
+    "book_no": 14,
+    "test_no": 2,
+    "module": "listening",
+    "question_type": "map_labelling",
+    "question_start": 16,
+    "question_end": 20,
+    "source_page": 34,
+    "source_file": "Cambridge-IELTS-14.pdf",
+    "file_name": "cambridge14_test2_listening_q16_20_map_labelling.jpg",
+    "url": "/exam/assets/cambridge14_test2_listening_q16_20_map_labelling.jpg"
+  },
+  {
+    "book_no": 15,
+    "test_no": 2,
+    "module": "listening",
+    "question_type": "map_labelling",
+    "question_start": 15,
+    "question_end": 20,
+    "source_page": 35,
+    "source_file": "Cambridge-IELTS-15.pdf",
+    "file_name": "cambridge15_test2_listening_q15_20_map_labelling.jpg",
+    "url": "/exam/assets/cambridge15_test2_listening_q15_20_map_labelling.jpg"
+  },
+  {
+    "book_no": 15,
+    "test_no": 4,
+    "module": "listening",
+    "question_type": "map_labelling",
+    "question_start": 11,
+    "question_end": 16,
+    "source_page": 77,
+    "source_file": "Cambridge-IELTS-15.pdf",
+    "file_name": "cambridge15_test4_listening_q11_16_map_labelling.jpg",
+    "url": "/exam/assets/cambridge15_test4_listening_q11_16_map_labelling.jpg"
+  },
+  {
+    "book_no": 16,
+    "test_no": 1,
+    "module": "listening",
+    "question_type": "map_labelling",
+    "question_start": 15,
+    "question_end": 20,
+    "source_page": 14,
+    "source_file": "Cambridge-IELTS-16.pdf",
+    "file_name": "cambridge16_test1_listening_q15_20_map_labelling.jpg",
+    "url": "/exam/assets/cambridge16_test1_listening_q15_20_map_labelling.jpg"
+  },
+  {
+    "book_no": 16,
+    "test_no": 4,
+    "module": "listening",
+    "question_type": "map_labelling",
+    "question_start": 15,
+    "question_end": 20,
+    "source_page": 80,
+    "source_file": "Cambridge-IELTS-16.pdf",
+    "file_name": "cambridge16_test4_listening_q15_20_map_labelling.jpg",
+    "url": "/exam/assets/cambridge16_test4_listening_q15_20_map_labelling.jpg"
+  },
+  {
+    "book_no": 18,
+    "test_no": 2,
+    "module": "listening",
+    "question_type": "map_labelling",
+    "question_start": 15,
+    "question_end": 20,
+    "source_page": 37,
+    "source_file": "Cambridge-IELTS-18.pdf",
+    "file_name": "cambridge18_test2_listening_q15_20_map_labelling.jpg",
+    "url": "/exam/assets/cambridge18_test2_listening_q15_20_map_labelling.jpg"
+  },
+  {
+    "book_no": 19,
+    "test_no": 1,
+    "module": "listening",
+    "question_type": "map_labelling",
+    "question_start": 16,
+    "question_end": 20,
+    "source_page": 11,
+    "source_file": "Cambridge-IELTS-19.pdf",
+    "file_name": "cambridge19_test1_listening_q16_20_map_labelling.jpg",
+    "url": "/exam/assets/cambridge19_test1_listening_q16_20_map_labelling.jpg"
+  },
+  {
+    "book_no": 20,
+    "test_no": 3,
+    "module": "listening",
+    "question_type": "map_labelling",
+    "question_start": 17,
+    "question_end": 20,
+    "source_page": 80,
+    "source_file": "Cambridge-IELTS-20.pdf",
+    "file_name": "cambridge20_test3_listening_q17_20_map_labelling.jpg",
+    "url": "/exam/assets/cambridge20_test3_listening_q17_20_map_labelling.jpg"
+  }
+]

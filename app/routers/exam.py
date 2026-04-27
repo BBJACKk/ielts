@@ -11,6 +11,7 @@ from app.schemas.exam import (
     ExamAudioTrack,
     ExamQuestionTypeSummary,
     ExamQualitySummary,
+    ExamQuestionAssetOut,
     ExamReadingPassageOut,
     ExamSetSummary,
 )
@@ -21,6 +22,8 @@ from app.services.exam_service import (
     get_quality_summary,
     get_random_exam_practice_set,
     get_question_type_summary,
+    get_question_asset_path,
+    get_question_assets,
     get_reading_passages,
     query_exam_questions,
     submit_exam_practice,
@@ -71,11 +74,13 @@ def random_practice_set(
     reading_passages = []
     if module == "reading":
         reading_passages = get_reading_passages(chosen["book_no"], chosen["test_no"])
+    question_assets = get_question_assets(chosen["book_no"], chosen["test_no"], module)
     return {
         "set": chosen,
         "questions": questions,
         "audio_tracks": audio_tracks,
         "reading_passages": reading_passages,
+        "question_assets": question_assets,
     }
 
 
@@ -110,6 +115,11 @@ def reading_passages(book_no: int, test_no: int, passage_no: int | None = None):
     return get_reading_passages(book_no, test_no, passage_no)
 
 
+@router.get("/question-assets", response_model=list[ExamQuestionAssetOut])
+def question_assets(book_no: int, test_no: int, module: str | None = None):
+    return get_question_assets(book_no, test_no, module)
+
+
 @router.get("/quality", response_model=list[ExamQualitySummary])
 def list_quality_summary(db: Session = Depends(get_db)):
     return get_quality_summary(db)
@@ -129,3 +139,11 @@ def audio_file(book_no: int, test_no: int, part_no: int):
     if path is None or not path.exists():
         raise HTTPException(status_code=404, detail="Audio file not found.")
     return FileResponse(path, media_type="audio/mpeg", filename=path.name)
+
+
+@router.get("/assets/{file_name}")
+def question_asset_file(file_name: str):
+    path = get_question_asset_path(file_name)
+    if path is None:
+        raise HTTPException(status_code=404, detail="Question asset not found.")
+    return FileResponse(path, media_type="image/jpeg", filename=path.name)

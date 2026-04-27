@@ -67,11 +67,25 @@ export interface ExamReadingPassage {
   source_file?: string | null;
 }
 
+export interface ExamQuestionAsset {
+  book_no: number;
+  test_no: number;
+  module: "listening" | "reading";
+  question_type?: string | null;
+  question_start: number;
+  question_end: number;
+  source_page?: number | null;
+  source_file?: string | null;
+  file_name: string;
+  url: string;
+}
+
 export interface ExamPracticeSet {
   set: ExamSetSummary;
   questions: ExamQuestion[];
   audio_tracks: ExamAudioTrack[];
   reading_passages: ExamReadingPassage[];
+  question_assets: ExamQuestionAsset[];
 }
 
 export interface ExamPracticeAnswer {
@@ -128,6 +142,17 @@ export async function getExamAudioTracks(bookNo: number, testNo?: number) {
 export async function getReadingPassages(bookNo: number, testNo: number, passageNo?: number) {
   const res = await api.get<ExamReadingPassage[]>("/exam/reading-passages", {
     params: { book_no: bookNo, test_no: testNo, passage_no: passageNo },
+  });
+  return res.data;
+}
+
+export async function getQuestionAssets(
+  bookNo: number,
+  testNo: number,
+  module?: "listening" | "reading",
+) {
+  const res = await api.get<ExamQuestionAsset[]>("/exam/question-assets", {
+    params: { book_no: bookNo, test_no: testNo, module },
   });
   return res.data;
 }

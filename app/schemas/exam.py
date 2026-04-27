@@ -67,11 +67,25 @@ class ExamReadingPassageOut(BaseModel):
     source_file: str | None = None
 
 
+class ExamQuestionAssetOut(BaseModel):
+    book_no: int
+    test_no: int
+    module: str
+    question_type: str | None = None
+    question_start: int
+    question_end: int
+    source_page: int | None = None
+    source_file: str | None = None
+    file_name: str
+    url: str
+
+
 class ExamPracticeSet(BaseModel):
     set: ExamSetSummary
     questions: list[ExamQuestionOut]
     audio_tracks: list[ExamAudioTrack] = []
     reading_passages: list[ExamReadingPassageOut] = []
+    question_assets: list[ExamQuestionAssetOut] = []
 
 
 class ExamPracticeAnswerIn(BaseModel):
