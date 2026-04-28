@@ -518,12 +518,28 @@ def is_practice_answer_correct(user_answer: str, correct_answer: str) -> bool:
         return False
 
     if "in either order" in correct_answer.lower():
-        expected = sorted(set(re.findall(r"\b[A-I]\b", correct_answer.upper())))
-        actual = sorted(set(re.findall(r"\b[A-I]\b", user_answer.upper())))
+        expected = sorted(set(re.findall(r"\b[A-J]\b", correct_answer.upper())))
+        actual = sorted(set(re.findall(r"\b[A-J]\b", user_answer.upper())))
         return bool(expected) and actual == expected
 
     normalized_user = re.sub(r"\s+", " ", _compact_answer(user_answer)).strip()
     return normalized_user in answer_variants(correct_answer)
+
+
+def expected_letter_labels_from_text(text_value: str) -> set[str]:
+    alphabet = "ABCDEFGHIJ"
+    patterns = [
+        r"\bA\s*[-–—]\s*([A-J])\b",
+        r"\bA\s*,\s*B\s*(?:,\s*)?(?:or|and)?\s*([C-J])\b",
+        r"letters?\s*,?\s*A\s*[-–—]\s*([A-J])\b",
+        r"correct letter\s*,?\s*A\s*[-–—]\s*([A-J])\b",
+    ]
+    for pattern in patterns:
+        match = re.search(pattern, text_value or "", flags=re.I)
+        if match:
+            end = match.group(1).upper()
+            return set(alphabet[: alphabet.index(end) + 1])
+    return set()
 
 
 def is_reliable_practice_answer(question) -> bool:
@@ -532,7 +548,9 @@ def is_reliable_practice_answer(question) -> bool:
         return False
 
     qtype = (question.question_type or "").lower()
-    text_value = f"{question.instruction or ''}\n{question.question_text or ''}".lower()
+    raw_text_value = f"{question.instruction or ''}\n{question.question_text or ''}"
+    text_value = raw_text_value.lower()
+    expected_letters = expected_letter_labels_from_text(raw_text_value)
     letter_task = (
         "correct letter" in text_value
         or "choose two" in text_value
@@ -544,14 +562,17 @@ def is_reliable_practice_answer(question) -> bool:
     )
 
     if qtype == "map_labelling":
-        return bool(re.fullmatch(r"[A-J]", answer, flags=re.I))
+        if not re.fullmatch(r"[A-J]", answer, flags=re.I):
+            return False
+        return not expected_letters or answer.upper() in expected_letters
 
     if qtype == "multi_select":
-        return bool(re.findall(r"\b[A-J]\b", answer.upper()))
+        letters = re.findall(r"\b[A-J]\b", answer.upper())
+        return bool(letters) and (not expected_letters or all(letter in expected_letters for letter in letters))
 
     if letter_task and qtype in {"matching", "multiple_choice"}:
         if re.fullmatch(r"[A-J]", answer, flags=re.I):
-            return True
+            return not expected_letters or answer.upper() in expected_letters
         if "heading" in text_value and re.fullmatch(r"i{1,3}|iv|v|vi{0,3}|ix|x", answer, flags=re.I):
             return True
         return False

@@ -590,9 +590,14 @@ function getChoiceItems(question: ExamQuestion): ChoiceItem[] {
       .map(([label, optionText]) => ({ label, text: optionText }));
   }
 
+  const expectedLetters = expectedChoiceLabels(text);
+  if (expectedLetters.length >= 2) {
+    return expectedLetters.map((label) => ({ label, text: label }));
+  }
+
   const letters = Array.from(
     new Set(
-      Array.from(text.matchAll(/(?:^|\n)\s*([A-I])[\)._\s-]/g))
+      Array.from(text.matchAll(/(?:^|\n)\s*([A-J])[\)._\s-]/g))
         .map((match) => match[1])
         .filter(Boolean),
     ),
@@ -601,14 +606,33 @@ function getChoiceItems(question: ExamQuestion): ChoiceItem[] {
     return letters.sort().map((label) => ({ label, text: label }));
   }
 
-  const answerLetters = answer.match(/\b[A-I]\b/g);
+  const answerLetters = answer.match(/\b[A-J]\b/g);
   if (answerLetters?.length) {
     const highestAnswerLetter = answerLetters.sort().at(-1);
-    const maxLetter = text.match(/A[-–—]\s*([A-I])/)?.[1] || highestAnswerLetter || "C";
-    return "ABCDEFGHI"
-      .slice(0, "ABCDEFGHI".indexOf(maxLetter) + 1)
+    const maxLetter = highestAnswerLetter || "C";
+    return "ABCDEFGHIJ"
+      .slice(0, "ABCDEFGHIJ".indexOf(maxLetter) + 1)
       .split("")
       .map((label) => ({ label, text: label }));
+  }
+
+  return [];
+}
+
+function expectedChoiceLabels(text: string) {
+  const alphabet = "ABCDEFGHIJ";
+  const patterns = [
+    /\bA\s*[-–—]\s*([A-J])\b/i,
+    /\bA\s*,\s*B\s*(?:,\s*)?(?:or|and)?\s*([C-J])\b/i,
+    /letters?\s*,?\s*A\s*[-–—]\s*([A-J])\b/i,
+    /correct letter\s*,?\s*A\s*[-–—]\s*([A-J])\b/i,
+  ];
+
+  for (const pattern of patterns) {
+    const match = text.match(pattern);
+    if (match?.[1]) {
+      return alphabet.slice(0, alphabet.indexOf(match[1].toUpperCase()) + 1).split("");
+    }
   }
 
   return [];
@@ -623,7 +647,7 @@ function optionTextMap(text: string) {
     .filter(Boolean);
 
   for (const line of lines) {
-    const match = line.match(/^([A-I])[\).]?\s*[-_=]?\s+(.{2,140})$/);
+    const match = line.match(/^([A-J])[\).]?\s*[-_=]?\s+(.{2,140})$/);
     if (!match) continue;
     const label = match[1];
     const optionText = match[2].trim().replace(/[.;,]\s*$/, "");
