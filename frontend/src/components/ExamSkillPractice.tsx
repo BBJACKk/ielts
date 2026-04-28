@@ -583,7 +583,7 @@ function getChoiceItems(question: ExamQuestion): ChoiceItem[] {
     return [];
   }
 
-  const optionMap = optionTextMap(text);
+  const optionMap = optionTextMap(text, question.question_no);
   if (optionMap.size >= 2) {
     return Array.from(optionMap.entries())
       .sort(([left], [right]) => left.localeCompare(right))
@@ -638,29 +638,59 @@ function expectedChoiceLabels(text: string) {
   return [];
 }
 
-function optionTextMap(text: string) {
-  const map = new Map<string, string>();
+function optionTextMap(text: string, questionNo: number) {
+  const groups = optionGroups(text);
+  const range = questionRange(text);
+  const selectedGroup =
+    range && groups.length === range.end - range.start + 1 && questionNo >= range.start && questionNo <= range.end
+      ? groups[questionNo - range.start]
+      : groups.length === 1
+        ? groups[0]
+        : [];
+
+  return new Map(selectedGroup.map((choice) => [choice.label, choice.text]));
+}
+
+function questionRange(text: string) {
+  const match = text.match(/Questions?\s+(\d+)\s*(?:[-–—]|and)\s*(\d+)/i);
+  if (!match) return null;
+  return { start: Number(match[1]), end: Number(match[2]) };
+}
+
+function optionGroups(text: string) {
+  const groups: ChoiceItem[][] = [];
+  let current: ChoiceItem[] = [];
   const lines = text
-    .replace(/[•●]\s+/g, "E ")
+    .replace(/([?.])\s+([A-J])\s+([A-Z0-9])/g, "$1\n$2 $3")
     .split(/\n+/)
-    .map((line) => line.trim())
+    .map((line) => line.trim().replace(/^[\u2022\u25cf]\s+/, "E "))
     .filter(Boolean);
 
   for (const line of lines) {
-    const match = line.match(/^([A-J])[\).]?\s*[-_=]?\s+(.{2,140})$/);
+    const match = line.match(/^([A-J])\1?[\).]?\s*[-_=]*\s+(.{1,140})$/i);
     if (!match) continue;
-    const label = match[1];
-    const optionText = match[2].trim().replace(/[.;,]\s*$/, "");
+    const label = match[1].toUpperCase();
+    const optionText = match[2].trim().replace(/^[-_=]+\s*/, "").replace(/[.;,]\s*$/, "");
+    const previousLabel = current.at(-1)?.label;
+    if (previousLabel && "ABCDEFGHIJ".indexOf(label) <= "ABCDEFGHIJ".indexOf(previousLabel)) {
+      groups.push(current);
+      current = [];
+    }
+
     if (
       optionText &&
       !/^questions?\b/i.test(optionText) &&
-      !/^\d/.test(optionText) &&
       !/^[-_=]+$/.test(optionText)
     ) {
-      map.set(label, optionText);
+      current.push({ label, text: optionText });
     }
   }
-  return map;
+
+  if (current.length) {
+    groups.push(current);
+  }
+
+  return groups.filter((group) => group.length >= 2);
 }
 
 function cleanExamText(text: string) {
