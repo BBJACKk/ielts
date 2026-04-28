@@ -583,7 +583,7 @@ function getChoiceItems(question: ExamQuestion): ChoiceItem[] {
     return [];
   }
 
-  const optionMap = optionTextMap(text, question.question_no);
+  const optionMap = optionTextMap(text, question.question_no, questionType);
   if (optionMap.size >= 2) {
     return Array.from(optionMap.entries())
       .sort(([left], [right]) => left.localeCompare(right))
@@ -638,15 +638,11 @@ function expectedChoiceLabels(text: string) {
   return [];
 }
 
-function optionTextMap(text: string, questionNo: number) {
-  const groups = optionGroups(text);
+function optionTextMap(text: string, questionNo: number, questionType: string) {
+  const groups = optionGroups(text, questionType === "multiple_choice");
   const range = questionRange(text);
-  const selectedGroup =
-    range && groups.length === range.end - range.start + 1 && questionNo >= range.start && questionNo <= range.end
-      ? groups[questionNo - range.start]
-      : groups.length === 1
-        ? groups[0]
-        : [];
+  const groupIndex = range && questionNo >= range.start && questionNo <= range.end ? questionNo - range.start : -1;
+  const selectedGroup = groupIndex >= 0 && groups[groupIndex] ? groups[groupIndex] : groups.length === 1 ? groups[0] : [];
 
   return new Map(selectedGroup.map((choice) => [choice.label, choice.text]));
 }
@@ -657,7 +653,7 @@ function questionRange(text: string) {
   return { start: Number(match[1]), end: Number(match[2]) };
 }
 
-function optionGroups(text: string) {
+function optionGroups(text: string, allowGluedLabels: boolean) {
   const groups: ChoiceItem[][] = [];
   let current: ChoiceItem[] = [];
   const lines = text
@@ -667,7 +663,10 @@ function optionGroups(text: string) {
     .filter(Boolean);
 
   for (const line of lines) {
-    const match = line.match(/^([A-J])\1?[\).]?\s*[-_=]*\s+(.{1,140})$/i);
+    if (/^(choose|complete|correct|candidate|cambridge)\b/i.test(line)) continue;
+    const match =
+      line.match(/^([A-J])(?:\1|[\).]|\s|[-_=])+(.{1,140})$/i) ||
+      (allowGluedLabels ? line.match(/^([A-J])([a-z0-9].{0,140})$/) : null);
     if (!match) continue;
     const label = match[1].toUpperCase();
     const optionText = match[2].trim().replace(/^[-_=]+\s*/, "").replace(/[.;,]\s*$/, "");
