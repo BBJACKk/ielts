@@ -19,6 +19,11 @@ from app.routers.speaking import router as speaking_router
 from app.routers.knowledge import router as knowledge_router
 from app.routers.exam import router as exam_router
 from app.routers.techniques import router as techniques_router
+from app.routers.diagnosis import router as diagnosis_router
+from app.routers.history import router as history_router
+from app.routers.study_plan import router as study_plan_router
+from app.routers.daily_plan import router as daily_plan_router
+from app.routers.mistakes import router as mistakes_router
 
 import app.models.user
 import app.models.test_record
@@ -74,3 +79,8 @@ app.include_router(speaking_router)
 app.include_router(knowledge_router)
 app.include_router(exam_router)
 app.include_router(techniques_router)
+app.include_router(diagnosis_router)
+app.include_router(history_router)
+app.include_router(study_plan_router)
+app.include_router(daily_plan_router)
+app.include_router(mistakes_router)

@@ -26,25 +26,27 @@ export default function DashboardPage() {
     setError("");
 
     try {
-      const [userData, diagnosisData, historyData] = await Promise.all([
-        getUser(userId),
-        getDiagnosis(userId),
-        getHistory(userId),
-      ]);
+      const userData = await getUser(userId);
       setUser(userData);
-      setDiagnosis(diagnosisData);
-      setHistory(historyData);
     } catch (e) {
       console.error(e);
       setError("Unable to load dashboard data. Please check that the backend API is running.");
+      return;
     }
 
-    try {
-      const planData = await getLatestStudyPlan(userId);
-      setPlan(planData);
-    } catch {
-      setPlan(null);
-    }
+    const [diagnosisResult, historyResult, planResult] = await Promise.allSettled([
+      getDiagnosis(userId),
+      getHistory(userId),
+      getLatestStudyPlan(userId),
+    ]);
+
+    setDiagnosis(diagnosisResult.status === "fulfilled" ? diagnosisResult.value : null);
+    setHistory(
+      historyResult.status === "fulfilled"
+        ? historyResult.value
+        : { user_id: userId, records: [] }
+    );
+    setPlan(planResult.status === "fulfilled" ? planResult.value : null);
   }
 
   async function handleGeneratePlan() {

@@ -69,3 +69,25 @@ def create_study_plan(data: StudyPlanCreate, db: Session = Depends(get_db)):
             "weekly_plan": plan.weekly_plan
         }
     }
+
+
+@router.get("/{user_id}")
+def get_latest_study_plan(user_id: int, db: Session = Depends(get_db)):
+    plan = (
+        db.query(StudyPlan)
+        .filter(StudyPlan.user_id == user_id)
+        .order_by(StudyPlan.id.desc())
+        .first()
+    )
+
+    if not plan:
+        return None
+
+    return {
+        "id": plan.id,
+        "user_id": plan.user_id,
+        "duration_weeks": plan.duration_weeks,
+        "target_band": plan.target_band,
+        "summary": plan.summary,
+        "weekly_plan": plan.weekly_plan
+    }
